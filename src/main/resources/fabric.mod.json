@@ -1,0 +1,33 @@
+{
+	"schemaVersion": 1,
+	"id": "musiccontrol",
+	"version": "${version}",
+	"name": "Zac's Music Control",
+	"description": "Choose exactly which Minecraft songs play and when: per-song conditions for title screen, game mode, dimension, biome, weather, time and more. One click for C418-only. Lets title-screen and creative music play in survival.",
+	"authors": [
+		"ZacMods"
+	],
+	"license": "MIT",
+	"icon": "assets/musiccontrol/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"com.musiccontrol.MusicControl"
+		],
+		"modmenu": [
+			"com.musiccontrol.ModMenuIntegration"
+		]
+	},
+	"mixins": [
+		"musiccontrol.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	},
+	"suggests": {
+		"modmenu": "*"
+	}
+}
