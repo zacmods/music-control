@@ -45,6 +45,6 @@ java {
 
 jar {
 	from("LICENSE") {
-		rename { "${it}_music-control" }
+		rename { "${it}_zacs-music-control" }
 	}
 }

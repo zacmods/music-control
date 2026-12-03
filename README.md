@@ -57,7 +57,7 @@ Chat commands:
 | `/music c418` | Only C418 songs |
 | `/music off` / `/music on` | Hand music back to vanilla / take control again |
 
-Settings are saved in `config/musiccontrol.json` inside the instance folder.
+Settings are saved in `config/zacs_music_control.json` inside the instance folder.
 
 ## Defaults
 
@@ -76,5 +76,5 @@ Out of the box each song keeps its vanilla home, with two changes you asked for:
 ## For developers
 
 - `./gradlew build` produces `build/libs/music-control-<version>.jar` (needs JDK 25).
-- The song list (`TrackCatalog.java`) and `assets/musiccontrol/sounds.json` were generated from Minecraft 26.3's `sounds.json`. Each song gets its own sound event (`musiccontrol:track.<id>`) so one exact song can be played.
+- The song list (`TrackCatalog.java`) and `assets/zacs_music_control/sounds.json` were generated from Minecraft 26.3's `sounds.json`. Each song gets its own sound event (`zacs_music_control:track.<id>`) so one exact song can be played.
 - Mixins: `MusicManager.tick` and `MusicManager.startPlaying` are intercepted; the vanilla music manager runs normally whenever the mod is off or (with the *Vanilla music* fallback) nothing fits.

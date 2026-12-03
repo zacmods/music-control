@@ -9,4 +9,4 @@ pluginManagement {
 	}
 }
 
-rootProject.name = 'music-control'
+rootProject.name = 'zacs-music-control'
