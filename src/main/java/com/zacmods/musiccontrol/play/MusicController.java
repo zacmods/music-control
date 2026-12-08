@@ -76,6 +76,13 @@ public final class MusicController {
 			return false;
 		}
 
+		// Since 26.4 the music manager starts ticking before the resource reload has loaded this mod's
+		// sounds.json. Hold all music until our sound events exist, instead of starting a track the
+		// sound engine doesn't know yet (it would log a warning and play nothing).
+		if (current == null && sounds.getSoundEvent(TrackCatalog.TRACKS.get(0).eventId()) == null) {
+			return true;
+		}
+
 		// 1. Clean up our song if it ended (or was stopped by the game, e.g. leaving a world).
 		if (current != null && !sounds.isActive(current)) {
 			if (acc.zacs_music_control$getCurrentMusic() == current) {
