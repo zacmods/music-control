@@ -1,6 +1,6 @@
 # Zac's Music Control
 
-A Fabric mod for **Minecraft 26.3** that lets you choose exactly which songs play and when.
+A Fabric mod for **Minecraft 26.4** that lets you choose exactly which songs play and when.
 
 - Turn any of the game's 70 background songs on or off, one by one.
 - Give each song its own conditions: title screen or in a world, game mode, dimension, biome, underwater, weather, day/night, surface/underground.
@@ -25,16 +25,16 @@ GitHub will compile the mod for you on its servers. You don't need to install Ja
    - Type `.github/workflows/build.yml` as the name (the slashes create the folders).
    - Open `.github/workflows/build.yml` from this folder in a text editor, copy all of it, paste it in, and click **Commit changes**.
 5. Click the **Actions** tab. A run called **build** starts by itself (if it asks, click **I understand my workflows, go ahead and enable them**, then open **build** → **Run workflow**). Wait for the green check mark, about 3–5 minutes.
-6. Click the finished run, scroll to **Artifacts**, and download **zacs-music-control-jar**. Unzip it to get `zacs-music-control-1.0.0+26.3.jar`.
+6. Click the finished run, scroll to **Artifacts**, and download **zacs-music-control-jar**. Unzip it to get `zacs-music-control-1.0.0+26.4.jar`.
 
 If the run shows a red X, click it, open the **build** step, and copy the error text. That tells you (or whoever helps you) exactly what to fix.
 
 ## 2. Add it to your Modrinth instance
 
-1. In the Modrinth app, open your **Minecraft 26.3 Fabric** instance.
+1. In the Modrinth app, open your **Minecraft 26.4 Fabric** instance.
 2. Make sure **Fabric API** is installed (Content → search "Fabric API" → Install). It's required.
 3. Optional but recommended: install **Mod Menu**, which adds a settings button for this mod.
-4. Drag `zacs-music-control-1.0.0+26.3.jar` onto the instance's content list, or click the **⋮** menu → **Open folder** → put the jar in the `mods` folder.
+4. Drag `zacs-music-control-1.0.0+26.4.jar` onto the instance's content list, or click the **⋮** menu → **Open folder** → put the jar in the `mods` folder.
 5. Launch the game.
 
 ## 3. Use it
