@@ -3,7 +3,9 @@
 name: build
 on:
   push:
+    paths-ignore: ['bedrock/**', '.github/workflows/bedrock.yml']
   pull_request:
+    paths-ignore: ['bedrock/**', '.github/workflows/bedrock.yml']
   workflow_dispatch:
 
 jobs:
