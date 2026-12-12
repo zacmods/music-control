@@ -43,8 +43,11 @@ const HEIGHT = ["any", "surface", "underground"];
  * @typedef {{ on: boolean, survival: boolean, creative: boolean, adventure: boolean, spectator: boolean,
  *   overworld: boolean, nether: boolean, end: boolean, biomes: string, underwater: string, weather: string,
  *   time: string, height: string }} Rule
- * @typedef {{ enabled: boolean, gap: string, switchToFit: boolean, rules: Record<string, Rule> }} Settings
+ * @typedef {{ version: number, enabled: boolean, gap: string, switchToFit: boolean, rules: Record<string, Rule> }} Settings
  */
+
+/** Bumped when saved settings need upgrading. 2: 26.70's Ice Caves play the Sulfur Caves songs. */
+const SETTINGS_VERSION = 2;
 
 /** @param {typeof TRACKS[number]} track @returns {Rule} */
 function defaultRule(track) {
@@ -70,7 +73,7 @@ function defaultSettings() {
 	/** @type {Record<string, Rule>} */
 	const rules = {};
 	for (const track of TRACKS) rules[track.id] = defaultRule(track);
-	return { enabled: true, gap: "relaxed", switchToFit: true, rules };
+	return { version: SETTINGS_VERSION, enabled: true, gap: "relaxed", switchToFit: true, rules };
 }
 
 /** @type {Settings | undefined} */
@@ -91,12 +94,26 @@ function settings() {
 				const s = saved.rules && saved.rules[track.id];
 				if (s) fresh.rules[track.id] = Object.assign(defaultRule(track), s);
 			}
+			if (!(saved.version >= 2)) addIceCaves(fresh);
 		}
 	} catch (e) {
 		console.warn("[Zac's Music Control] Couldn't read settings, using defaults: " + e);
 	}
 	cachedSettings = fresh;
 	return fresh;
+}
+
+/**
+ * Settings saved before 26.70 keep their old biome lists, so songs that play in the Sulfur Caves would stay silent
+ * in the new Ice Caves (vanilla plays the same songs in both). Adds ice_caves next to sulfur_caves.
+ * @param {Settings} config
+ */
+function addIceCaves(config) {
+	for (const rule of Object.values(config.rules)) {
+		const biomes = rule.biomes.split(",").map((b) => b.trim().toLowerCase());
+		const has = (/** @type {string} */ id) => biomes.includes(id) || biomes.includes("minecraft:" + id);
+		if (has("sulfur_caves") && !has("ice_caves")) rule.biomes = rule.biomes.trim() + ", ice_caves";
+	}
 }
 
 function saveSettings() {
