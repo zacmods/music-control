@@ -1,0 +1,237 @@
+{
+  "bamboo_jungle": {
+    "event_name": "musiccontrol.silence.60",
+    "min_delay": 600,
+    "max_delay": 1200
+  },
+  "bamboo_jungle_hills": {
+    "event_name": "musiccontrol.silence.60",
+    "min_delay": 600,
+    "max_delay": 1200
+  },
+  "basalt_deltas": {
+    "event_name": "musiccontrol.silence.60",
+    "min_delay": 600,
+    "max_delay": 1200
+  },
+  "birch_forest": {
+    "event_name": "musiccontrol.silence.60",
+    "min_delay": 600,
+    "max_delay": 1200
+  },
+  "birch_forest_hills": {
+    "event_name": "musiccontrol.silence.60",
+    "min_delay": 600,
+    "max_delay": 1200
+  },
+  "birch_forest_mutated": {
+    "event_name": "musiccontrol.silence.60",
+    "min_delay": 600,
+    "max_delay": 1200
+  },
+  "cherry_grove": {
+    "event_name": "musiccontrol.silence.60",
+    "min_delay": 600,
+    "max_delay": 1200
+  },
+  "creative": {
+    "event_name": "musiccontrol.silence.60",
+    "min_delay": 600,
+    "max_delay": 1200
+  },
+  "credits": {
+    "event_name": "musiccontrol.silence.60",
+    "min_delay": 600,
+    "max_delay": 1200
+  },
+  "crimson_forest": {
+    "event_name": "musiccontrol.silence.60",
+    "min_delay": 600,
+    "max_delay": 1200
+  },
+  "deep_dark": {
+    "event_name": "musiccontrol.silence.60",
+    "min_delay": 600,
+    "max_delay": 1200
+  },
+  "desert": {
+    "event_name": "musiccontrol.silence.60",
+    "min_delay": 600,
+    "max_delay": 1200
+  },
+  "desert_hills": {
+    "event_name": "musiccontrol.silence.60",
+    "min_delay": 600,
+    "max_delay": 1200
+  },
+  "desert_mutated": {
+    "event_name": "musiccontrol.silence.60",
+    "min_delay": 600,
+    "max_delay": 1200
+  },
+  "dripstone_caves": {
+    "event_name": "musiccontrol.silence.60",
+    "min_delay": 600,
+    "max_delay": 1200
+  },
+  "end": {
+    "event_name": "musiccontrol.silence.60",
+    "min_delay": 600,
+    "max_delay": 1200
+  },
+  "endboss": {
+    "event_name": "musiccontrol.silence.60",
+    "min_delay": 600,
+    "max_delay": 1200
+  },
+  "flower_forest": {
+    "event_name": "musiccontrol.silence.60",
+    "min_delay": 600,
+    "max_delay": 1200
+  },
+  "forest": {
+    "event_name": "musiccontrol.silence.60",
+    "min_delay": 600,
+    "max_delay": 1200
+  },
+  "frozen_peaks": {
+    "event_name": "musiccontrol.silence.60",
+    "min_delay": 600,
+    "max_delay": 1200
+  },
+  "game": {
+    "event_name": "musiccontrol.silence.60",
+    "min_delay": 600,
+    "max_delay": 1200
+  },
+  "grove": {
+    "event_name": "musiccontrol.silence.60",
+    "min_delay": 600,
+    "max_delay": 1200
+  },
+  "hell": {
+    "event_name": "musiccontrol.silence.60",
+    "min_delay": 600,
+    "max_delay": 1200
+  },
+  "jagged_peaks": {
+    "event_name": "musiccontrol.silence.60",
+    "min_delay": 600,
+    "max_delay": 1200
+  },
+  "jungle": {
+    "event_name": "musiccontrol.silence.60",
+    "min_delay": 600,
+    "max_delay": 1200
+  },
+  "jungle_edge": {
+    "event_name": "musiccontrol.silence.60",
+    "min_delay": 600,
+    "max_delay": 1200
+  },
+  "jungle_hills": {
+    "event_name": "musiccontrol.silence.60",
+    "min_delay": 600,
+    "max_delay": 1200
+  },
+  "jungle_mutated": {
+    "event_name": "musiccontrol.silence.60",
+    "min_delay": 600,
+    "max_delay": 1200
+  },
+  "lush_caves": {
+    "event_name": "musiccontrol.silence.60",
+    "min_delay": 600,
+    "max_delay": 1200
+  },
+  "mangrove_swamp": {
+    "event_name": "musiccontrol.silence.60",
+    "min_delay": 600,
+    "max_delay": 1200
+  },
+  "meadow": {
+    "event_name": "musiccontrol.silence.60",
+    "min_delay": 600,
+    "max_delay": 1200
+  },
+  "mega_taiga": {
+    "event_name": "musiccontrol.silence.60",
+    "min_delay": 600,
+    "max_delay": 1200
+  },
+  "mesa": {
+    "event_name": "musiccontrol.silence.60",
+    "min_delay": 600,
+    "max_delay": 1200
+  },
+  "mesa_plateau": {
+    "event_name": "musiccontrol.silence.60",
+    "min_delay": 600,
+    "max_delay": 1200
+  },
+  "mesa_plateau_mutated": {
+    "event_name": "musiccontrol.silence.60",
+    "min_delay": 600,
+    "max_delay": 1200
+  },
+  "nether": {
+    "event_name": "musiccontrol.silence.60",
+    "min_delay": 600,
+    "max_delay": 1200
+  },
+  "redwood_taiga_hills_mutated": {
+    "event_name": "musiccontrol.silence.60",
+    "min_delay": 600,
+    "max_delay": 1200
+  },
+  "redwood_taiga_mutated": {
+    "event_name": "musiccontrol.silence.60",
+    "min_delay": 600,
+    "max_delay": 1200
+  },
+  "roofed_forest": {
+    "event_name": "musiccontrol.silence.60",
+    "min_delay": 600,
+    "max_delay": 1200
+  },
+  "roofed_forest_mutated": {
+    "event_name": "musiccontrol.silence.60",
+    "min_delay": 600,
+    "max_delay": 1200
+  },
+  "snowy_slopes": {
+    "event_name": "musiccontrol.silence.60",
+    "min_delay": 600,
+    "max_delay": 1200
+  },
+  "soulsand_valley": {
+    "event_name": "musiccontrol.silence.60",
+    "min_delay": 600,
+    "max_delay": 1200
+  },
+  "stony_peaks": {
+    "event_name": "musiccontrol.silence.60",
+    "min_delay": 600,
+    "max_delay": 1200
+  },
+  "sulfur_caves": {
+    "event_name": "musiccontrol.silence.60",
+    "min_delay": 600,
+    "max_delay": 1200
+  },
+  "swampland": {
+    "event_name": "musiccontrol.silence.60",
+    "min_delay": 600,
+    "max_delay": 1200
+  },
+  "swampland_mutated": {
+    "event_name": "musiccontrol.silence.60",
+    "min_delay": 600,
+    "max_delay": 1200
+  },
+  "water": {
+    "event_name": "musiccontrol.silence.60",
+    "min_delay": 600,
+    "max_delay": 1200
+  }
+}
