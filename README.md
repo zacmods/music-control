@@ -125,7 +125,7 @@ Each Java jar works with one Minecraft version (and that version's hotfixes, lik
 
 To build the 26.3 jar, run the **build** workflow on the `26.3` branch (Actions tab → pick the branch), or check it out and run `./gradlew build`.
 
-When the next Java version comes out, first copy `main` to a branch named after the current version (for example `26.4`), then update `main` to the new version. Players on older versions can keep using the older files on CurseForge/Modrinth.
+When the next Java version comes out, first copy `main` to a branch named after the current version (for example `26.4`), then update `main` to the new version. Players on older versions can keep using the older files on CurseForge.
 
 # For developers
 
