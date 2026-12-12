@@ -1,4 +1,4 @@
-// Generated from Mojang's vanilla Bedrock sound files: every background song, with the situations
+// Generated from Mojang's vanilla Bedrock 26.70 sound files: every background song, with the situations
 // vanilla plays it in. 'length' is a rough length in seconds, only used to keep the queue topped up.
 export const TRACKS = [
  {
@@ -413,6 +413,7 @@ export const TRACKS = [
   "biomes": [
    "deep_dark",
    "dripstone_caves",
+   "ice_caves",
    "sulfur_caves"
   ]
  },
@@ -426,6 +427,7 @@ export const TRACKS = [
   "biomes": [
    "dripstone_caves",
    "grove",
+   "ice_caves",
    "jagged_peaks",
    "stony_peaks",
    "sulfur_caves"
@@ -441,6 +443,7 @@ export const TRACKS = [
   "biomes": [
    "dripstone_caves",
    "grove",
+   "ice_caves",
    "jagged_peaks",
    "stony_peaks",
    "sulfur_caves"
@@ -456,6 +459,7 @@ export const TRACKS = [
   "biomes": [
    "dripstone_caves",
    "grove",
+   "ice_caves",
    "sulfur_caves"
   ]
  },
@@ -501,6 +505,7 @@ export const TRACKS = [
   "biomes": [
    "dripstone_caves",
    "grove",
+   "ice_caves",
    "jagged_peaks",
    "stony_peaks",
    "sulfur_caves"
@@ -515,6 +520,7 @@ export const TRACKS = [
   "underwater": "any",
   "biomes": [
    "dripstone_caves",
+   "ice_caves",
    "lush_caves",
    "snowy_slopes",
    "sulfur_caves"
@@ -557,6 +563,7 @@ export const TRACKS = [
   "biomes": [
    "dripstone_caves",
    "grove",
+   "ice_caves",
    "jagged_peaks",
    "snowy_slopes",
    "sulfur_caves"
