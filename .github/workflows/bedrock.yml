@@ -1,0 +1,41 @@
+# Checks and packs the Bedrock add-on every time something in bedrock/ changes (or when you press "Run workflow").
+# The finished .mcaddon and .mcpack appear under the run's "Artifacts" section as "zacs-music-control-bedrock".
+name: bedrock
+on:
+  push:
+    paths: ['bedrock/**', '.github/workflows/bedrock.yml']
+  pull_request:
+    paths: ['bedrock/**', '.github/workflows/bedrock.yml']
+  workflow_dispatch:
+
+jobs:
+  bedrock:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v6
+
+      - name: check that every JSON file is valid
+        run: |
+          find bedrock -name '*.json' -print0 | xargs -0 -n1 python3 -c 'import json, sys; json.load(open(sys.argv[1], encoding="utf-8")); print("ok", sys.argv[1])'
+
+      - name: type-check the scripts against the script API versions in the manifest
+        run: |
+          MANIFEST="$GITHUB_WORKSPACE/bedrock/behavior_pack/manifest.json"
+          SERVER=$(jq -r '.dependencies[] | select(.module_name == "@minecraft/server") | .version' "$MANIFEST")
+          UI=$(jq -r '.dependencies[] | select(.module_name == "@minecraft/server-ui") | .version' "$MANIFEST")
+          echo "Checking against @minecraft/server $SERVER and @minecraft/server-ui $UI"
+          mkdir -p "$RUNNER_TEMP/check" && cd "$RUNNER_TEMP/check"
+          npm init -y > /dev/null
+          npm install --no-audit --no-fund "@minecraft/server@$SERVER" "@minecraft/server-ui@$UI" typescript@5
+          cp -R "$GITHUB_WORKSPACE/bedrock/behavior_pack/scripts" .
+          npx tsc --noEmit --allowJs --checkJs --target es2022 --module es2022 --moduleResolution bundler --skipLibCheck scripts/main.js
+
+      - name: pack the add-on
+        run: bash bedrock/package.sh "$RUNNER_TEMP/dist"
+
+      - name: upload the packs
+        uses: actions/upload-artifact@v7
+        with:
+          name: zacs-music-control-bedrock
+          path: ${{ runner.temp }}/dist/*
