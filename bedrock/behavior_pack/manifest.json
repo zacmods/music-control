@@ -1,0 +1,63 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Zac's Music Control",
+    "description": "Choose which songs play and when. Type /musicmenu in chat.",
+    "uuid": "e5d1c7a2-94f8-4b36-8e2a-6c0f1b9d3a57",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      100
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "7a3f9c58-1e24-4d6b-a5c0-92e8b74f1d36",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "4c8e2b1a-f37d-49a6-bd05-e6a91c3f8027",
+      "version": [
+        1,
+        0,
+        0
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.3.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    },
+    {
+      "uuid": "0b9a7f3e-5d62-4c1e-9a84-3f7e21c6d5b0",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "ZacMods"
+    ]
+  }
+}
