@@ -71,7 +71,7 @@ public class TrackRulesScreen extends OptionsSubScreen {
 		biomes.setValue(rule.biomes);
 		biomes.setHint(Component.translatable("zacs_music_control.rule.biomes.hint").withStyle(ChatFormatting.DARK_GRAY));
 		biomes.setResponder(text -> rule.biomes = text);
-		this.list.addBig(biomes);
+		this.list.addSmall(biomes, null);
 
 		this.list.addHeader(Component.translatable("zacs_music_control.rule.header.actions"));
 		this.list.addSmall(
@@ -80,7 +80,7 @@ public class TrackRulesScreen extends OptionsSubScreen {
 				Widgets.button(Component.translatable("zacs_music_control.rule.reset"), () -> {
 					config.resetTrack(track);
 					ModConfig.save();
-					this.minecraft.gui.setScreen(new TrackRulesScreen(this.songList, this.track));
+					this.minecraft.setScreen(new TrackRulesScreen(this.songList, this.track));
 				}));
 	}
 
@@ -91,7 +91,7 @@ public class TrackRulesScreen extends OptionsSubScreen {
 		}
 
 		// Open a fresh song list so the summary next to this song is up to date.
-		this.minecraft.gui.setScreen(new TrackListScreen(this.songList.parentScreen()));
+		this.minecraft.setScreen(new TrackListScreen(this.songList.parentScreen()));
 	}
 
 	@Override

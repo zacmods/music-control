@@ -35,7 +35,7 @@ public class MusicControl implements ClientModInitializer {
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			if (openScreenNextTick) {
 				openScreenNextTick = false;
-				client.gui.setScreen(new MainScreen(null));
+				client.setScreen(new MainScreen(null));
 			}
 		});
 

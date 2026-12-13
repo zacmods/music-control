@@ -3,6 +3,7 @@ package com.zacmods.musiccontrol.gui;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.options.OptionsSubScreen;
+import net.minecraft.client.gui.components.Button;
 import net.minecraft.network.chat.Component;
 
 import com.zacmods.musiccontrol.config.Fallback;
@@ -39,8 +40,10 @@ public class MainScreen extends OptionsSubScreen {
 				Widgets.cycle("zacs_music_control.option.fallback", Fallback.class, config.fallback, v -> config.fallback = v));
 
 		this.list.addHeader(Component.translatable("zacs_music_control.header.songs"));
-		this.list.addBig(Widgets.button(Component.translatable("zacs_music_control.button.songs"),
-				() -> this.minecraft.gui.setScreen(new TrackListScreen(this))));
+		Button songs = Widgets.button(Component.translatable("zacs_music_control.button.songs"),
+				() -> this.minecraft.setScreen(new TrackListScreen(this)));
+		songs.setWidth(310);
+		this.list.addSmall(songs, null);
 
 		this.list.addHeader(Component.translatable("zacs_music_control.header.presets"));
 		this.list.addSmall(
@@ -64,7 +67,7 @@ public class MainScreen extends OptionsSubScreen {
 						Component.translatable("zacs_music_control.button.reset_all.tooltip"), () -> {
 							config.resetAll();
 							applied();
-							this.minecraft.gui.setScreen(new MainScreen(this.parent));
+							this.minecraft.setScreen(new MainScreen(this.parent));
 						}));
 
 		this.list.addHeader(Component.translatable("zacs_music_control.header.now"));

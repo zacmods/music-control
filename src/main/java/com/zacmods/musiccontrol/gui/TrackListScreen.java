@@ -69,7 +69,7 @@ public class TrackListScreen extends OptionsSubScreen {
 			String summary = rule.summary();
 			String shortSummary = summary.length() > MAX_SUMMARY ? summary.substring(0, MAX_SUMMARY - 1) + "…" : summary;
 			Button edit = Button.builder(Component.literal(shortSummary), b ->
-					this.minecraft.gui.setScreen(new TrackRulesScreen(this, track))).size(150, 20).build();
+					this.minecraft.setScreen(new TrackRulesScreen(this, track))).size(150, 20).build();
 			edit.setTooltip(Tooltip.create(Component.translatable("zacs_music_control.songs.edit_tooltip", summary)));
 
 			this.list.addSmall(toggle, edit);
@@ -90,7 +90,7 @@ public class TrackListScreen extends OptionsSubScreen {
 	private void refresh() {
 		ModConfig.save();
 		MusicController.settingsChanged();
-		this.minecraft.gui.setScreen(new TrackListScreen(this.lastScreen));
+		this.minecraft.setScreen(new TrackListScreen(this.lastScreen));
 	}
 
 	@Override
