@@ -552,50 +552,5 @@
         "volume": 0.4
       }
     ]
-  },
-  "track.ebb": {
-    "sounds": [
-      {
-        "name": "minecraft:music/game/ebb",
-        "stream": true,
-        "volume": 0.4
-      }
-    ]
-  },
-  "track.home": {
-    "sounds": [
-      {
-        "name": "minecraft:music/game/home",
-        "stream": true,
-        "volume": 0.4
-      }
-    ]
-  },
-  "track.memories": {
-    "sounds": [
-      {
-        "name": "minecraft:music/game/memories",
-        "stream": true,
-        "volume": 0.4
-      }
-    ]
-  },
-  "track.nightly": {
-    "sounds": [
-      {
-        "name": "minecraft:music/game/nightly",
-        "stream": true,
-        "volume": 0.4
-      }
-    ]
-  },
-  "track.shores": {
-    "sounds": [
-      {
-        "name": "minecraft:music/game/shores",
-        "stream": true,
-        "volume": 0.4
-      }
-    ]
   }
 }

@@ -7,7 +7,7 @@ import com.zacmods.musiccontrol.config.Underwater;
 import com.zacmods.musiccontrol.config.Where;
 
 /**
- * Every background-music track in vanilla Minecraft 26.3, with the defaults this mod starts from.
+ * Every background-music track in vanilla Minecraft 26.1, with the defaults this mod starts from.
  *
  * <p>Generated from the game's own sounds.json. Defaults follow vanilla (Nether tracks in the Nether,
  * biome-only tracks in their biomes, water tracks underwater) except that title-screen and creative
@@ -50,23 +50,23 @@ public final class TrackCatalog {
 		new Track("aerie", "Aerie", "Lena Raine", Where.WORLD, Dim.OVERWORLD, Underwater.ANY, "forest, lush_caves, old_growth_taiga, swamp"),
 		new Track("ancestry", "Ancestry", "Lena Raine", Where.WORLD, Dim.OVERWORLD, Underwater.ANY, "deep_dark"),
 		new Track("chrysopoeia", "Chrysopoeia", "Lena Raine", Where.WORLD, Dim.NETHER, Underwater.ANY, "crimson_forest"),
-		new Track("deeper", "Deeper", "Lena Raine", Where.WORLD, Dim.OVERWORLD, Underwater.ANY, "deep_dark, dripstone_caves, sulfur_caves"),
-		new Track("eld_unknown", "Eld Unknown", "Lena Raine", Where.WORLD, Dim.OVERWORLD, Underwater.ANY, "dripstone_caves, grove, jagged_peaks, stony_peaks, sulfur_caves"),
-		new Track("endless", "Endless", "Lena Raine", Where.WORLD, Dim.OVERWORLD, Underwater.ANY, "dripstone_caves, grove, jagged_peaks, stony_peaks, sulfur_caves"),
+		new Track("deeper", "Deeper", "Lena Raine", Where.WORLD, Dim.OVERWORLD, Underwater.ANY, "deep_dark, dripstone_caves"),
+		new Track("eld_unknown", "Eld Unknown", "Lena Raine", Where.WORLD, Dim.OVERWORLD, Underwater.ANY, "dripstone_caves, grove, jagged_peaks, stony_peaks"),
+		new Track("endless", "Endless", "Lena Raine", Where.WORLD, Dim.OVERWORLD, Underwater.ANY, "dripstone_caves, grove, jagged_peaks, stony_peaks"),
 		new Track("firebugs", "Firebugs", "Lena Raine", Where.WORLD, Dim.OVERWORLD, Underwater.ANY, "forest, lush_caves, old_growth_taiga, swamp"),
-		new Track("infinite_amethyst", "Infinite Amethyst", "Lena Raine", Where.WORLD, Dim.OVERWORLD, Underwater.ANY, "dripstone_caves, grove, sulfur_caves"),
+		new Track("infinite_amethyst", "Infinite Amethyst", "Lena Raine", Where.WORLD, Dim.OVERWORLD, Underwater.ANY, "dripstone_caves, grove"),
 		new Track("labyrinthine", "Labyrinthine", "Lena Raine", Where.WORLD, Dim.OVERWORLD, Underwater.ANY, "forest, lush_caves, old_growth_taiga, swamp"),
 		new Track("left_to_bloom", "Left to Bloom", "Lena Raine", Where.WORLD, Dim.OVERWORLD, Underwater.ANY, ""),
 		new Track("one_more_day", "One More Day", "Lena Raine", Where.WORLD, Dim.OVERWORLD, Underwater.ANY, ""),
 		new Track("rubedo", "Rubedo", "Lena Raine", Where.WORLD, Dim.NETHER, Underwater.ANY, "nether_wastes"),
 		new Track("so_below", "So Below", "Lena Raine", Where.WORLD, Dim.NETHER, Underwater.ANY, "basalt_deltas, soul_sand_valley"),
 		new Track("stand_tall", "Stand Tall", "Lena Raine", Where.WORLD, Dim.OVERWORLD, Underwater.ANY, "frozen_peaks, jagged_peaks, snowy_slopes, stony_peaks"),
-		new Track("wending", "Wending", "Lena Raine", Where.WORLD, Dim.OVERWORLD, Underwater.ANY, "dripstone_caves, grove, jagged_peaks, stony_peaks, sulfur_caves"),
-		new Track("an_ordinary_day", "An Ordinary Day", "Kumi Tanioka", Where.WORLD, Dim.OVERWORLD, Underwater.ANY, "dripstone_caves, lush_caves, snowy_slopes, sulfur_caves"),
+		new Track("wending", "Wending", "Lena Raine", Where.WORLD, Dim.OVERWORLD, Underwater.ANY, "dripstone_caves, grove, jagged_peaks, stony_peaks"),
+		new Track("an_ordinary_day", "An Ordinary Day", "Kumi Tanioka", Where.WORLD, Dim.OVERWORLD, Underwater.ANY, "dripstone_caves, lush_caves, snowy_slopes"),
 		new Track("comforting_memories", "Comforting Memories", "Kumi Tanioka", Where.WORLD, Dim.OVERWORLD, Underwater.ANY, ""),
 		new Track("floating_dream", "Floating Dream", "Kumi Tanioka", Where.WORLD, Dim.OVERWORLD, Underwater.ANY, ""),
 		new Track("komorebi", "Komorebi", "Kumi Tanioka", Where.WORLD, Dim.OVERWORLD, Underwater.ANY, ""),
-		new Track("pokopoko", "Pokopoko", "Kumi Tanioka", Where.WORLD, Dim.OVERWORLD, Underwater.ANY, "dripstone_caves, grove, jagged_peaks, snowy_slopes, sulfur_caves"),
+		new Track("pokopoko", "Pokopoko", "Kumi Tanioka", Where.WORLD, Dim.OVERWORLD, Underwater.ANY, "dripstone_caves, grove, jagged_peaks, snowy_slopes"),
 		new Track("yakusoku", "Yakusoku", "Kumi Tanioka", Where.WORLD, Dim.OVERWORLD, Underwater.ANY, ""),
 		new Track("a_familiar_room", "A Familiar Room", "Aaron Cherof", Where.WORLD, Dim.OVERWORLD, Underwater.ANY, ""),
 		new Track("bromeliad", "Bromeliad", "Aaron Cherof", Where.WORLD, Dim.OVERWORLD, Underwater.ANY, "bamboo_jungle, cherry_grove, flower_forest, forest, jungle, sparse_jungle"),
@@ -79,12 +79,7 @@ public final class TrackCatalog {
 		new Track("broken_clocks", "Broken Clocks", "Amos Roddy", Where.WORLD, Dim.OVERWORLD, Underwater.ANY, ""),
 		new Track("fireflies", "Fireflies", "Amos Roddy", Where.WORLD, Dim.OVERWORLD, Underwater.ANY, ""),
 		new Track("lilypad", "Lilypad", "Amos Roddy", Where.WORLD, Dim.OVERWORLD, Underwater.ANY, ""),
-		new Track("os_piano", "O's Piano", "Amos Roddy", Where.WORLD, Dim.OVERWORLD, Underwater.ANY, ""),
-		new Track("ebb", "Ebb", "Paula Ruiz (fingerspit)", Where.BOTH, Dim.OVERWORLD, Underwater.ANY, ""),
-		new Track("home", "Home", "Paula Ruiz (fingerspit)", Where.BOTH, Dim.OVERWORLD, Underwater.ANY, ""),
-		new Track("memories", "Memories", "Paula Ruiz (fingerspit)", Where.BOTH, Dim.OVERWORLD, Underwater.ANY, ""),
-		new Track("nightly", "Nightly", "Paula Ruiz (fingerspit)", Where.BOTH, Dim.OVERWORLD, Underwater.ANY, ""),
-		new Track("shores", "Shores", "Paula Ruiz (fingerspit)", Where.BOTH, Dim.OVERWORLD, Underwater.ANY, "")
+		new Track("os_piano", "O's Piano", "Amos Roddy", Where.WORLD, Dim.OVERWORLD, Underwater.ANY, "")
 	);
 
 	private TrackCatalog() {
