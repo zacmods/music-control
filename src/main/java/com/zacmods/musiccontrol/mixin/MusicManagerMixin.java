@@ -1,7 +1,7 @@
 package com.zacmods.musiccontrol.mixin;
 
+import net.minecraft.client.sounds.MusicInfo;
 import net.minecraft.client.sounds.MusicManager;
-import net.minecraft.sounds.Music;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -21,7 +21,7 @@ public abstract class MusicManagerMixin {
 	}
 
 	@Inject(method = "startPlaying", at = @At("HEAD"), cancellable = true, require = 0)
-	private void zacs_music_control$startPlaying(Music music, CallbackInfo ci) {
+	private void zacs_music_control$startPlaying(MusicInfo music, CallbackInfo ci) {
 		if (MusicController.blocksVanillaStart()) {
 			ci.cancel();
 		}
