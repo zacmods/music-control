@@ -9,7 +9,7 @@ import net.minecraft.resources.Identifier;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
-import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
+import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 
 import com.zacmods.musiccontrol.config.ModConfig;
@@ -40,17 +40,17 @@ public class MusicControl implements ClientModInitializer {
 		});
 
 		ClientCommandRegistrationCallback.EVENT.register((dispatcher, buildContext) -> dispatcher.register(
-				ClientCommands.literal("music")
+				ClientCommandManager.literal("music")
 						.executes(context -> {
 							openScreenNextTick = true;
 							return 1;
 						})
-						.then(ClientCommands.literal("skip").executes(context -> {
+						.then(ClientCommandManager.literal("skip").executes(context -> {
 							MusicController.skip();
 							context.getSource().sendFeedback(Component.literal("Skipping to another song…"));
 							return 1;
 						}))
-						.then(ClientCommands.literal("now").executes(context -> {
+						.then(ClientCommandManager.literal("now").executes(context -> {
 							Track track = MusicController.currentTrack();
 							context.getSource().sendFeedback(track == null
 									? Component.literal("Nothing from Zac's Music Control is playing right now.")
@@ -58,21 +58,21 @@ public class MusicControl implements ClientModInitializer {
 											.append(Component.literal(" — " + track.composer()).withStyle(ChatFormatting.GRAY)));
 							return 1;
 						}))
-						.then(ClientCommands.literal("c418").executes(context -> {
+						.then(ClientCommandManager.literal("c418").executes(context -> {
 							ModConfig.get().onlyC418();
 							ModConfig.save();
 							MusicController.settingsChanged();
 							context.getSource().sendFeedback(Component.literal("Only C418 songs are turned on now."));
 							return 1;
 						}))
-						.then(ClientCommands.literal("on").executes(context -> {
+						.then(ClientCommandManager.literal("on").executes(context -> {
 							ModConfig.get().enabled = true;
 							ModConfig.save();
 							MusicController.settingsChanged();
 							context.getSource().sendFeedback(Component.literal("Zac's Music Control is on."));
 							return 1;
 						}))
-						.then(ClientCommands.literal("off").executes(context -> {
+						.then(ClientCommandManager.literal("off").executes(context -> {
 							ModConfig.get().enabled = false;
 							ModConfig.save();
 							context.getSource().sendFeedback(Component.literal("Zac's Music Control is off; vanilla music is back."));
