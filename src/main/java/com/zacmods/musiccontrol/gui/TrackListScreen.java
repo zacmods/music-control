@@ -53,7 +53,7 @@ public class TrackListScreen extends OptionsSubScreen {
 		for (Track track : TrackCatalog.TRACKS) {
 			if (!track.composer().equals(composer)) {
 				composer = track.composer();
-				this.list.addHeader(Component.literal(composer));
+				this.list.addSmall(Widgets.header(this.font, Component.literal(composer)), null);
 			}
 
 			TrackRule rule = config.rule(track);

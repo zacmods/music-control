@@ -40,7 +40,7 @@ public class TrackRulesScreen extends OptionsSubScreen {
 				Widgets.toggle("zacs_music_control.rule.enabled", rule.enabled, v -> rule.enabled = v),
 				Widgets.cycle("zacs_music_control.rule.where", Where.class, rule.where, v -> rule.where = v));
 
-		this.list.addHeader(Component.translatable("zacs_music_control.rule.header.modes"));
+		this.list.addSmall(Widgets.header(this.font, Component.translatable("zacs_music_control.rule.header.modes")), null);
 		this.list.addSmall(
 				Widgets.toggle("zacs_music_control.rule.survival", rule.survival, v -> rule.survival = v),
 				Widgets.toggle("zacs_music_control.rule.creative", rule.creative, v -> rule.creative = v));
@@ -48,7 +48,7 @@ public class TrackRulesScreen extends OptionsSubScreen {
 				Widgets.toggle("zacs_music_control.rule.adventure", rule.adventure, v -> rule.adventure = v),
 				Widgets.toggle("zacs_music_control.rule.spectator", rule.spectator, v -> rule.spectator = v));
 
-		this.list.addHeader(Component.translatable("zacs_music_control.rule.header.dimensions"));
+		this.list.addSmall(Widgets.header(this.font, Component.translatable("zacs_music_control.rule.header.dimensions")), null);
 		this.list.addSmall(
 				Widgets.toggle("zacs_music_control.rule.overworld", rule.overworld, v -> rule.overworld = v),
 				Widgets.toggle("zacs_music_control.rule.nether", rule.nether, v -> rule.nether = v));
@@ -57,7 +57,7 @@ public class TrackRulesScreen extends OptionsSubScreen {
 				Widgets.toggle("zacs_music_control.rule.other", "zacs_music_control.rule.other.tooltip", rule.otherDimensions,
 						v -> rule.otherDimensions = v));
 
-		this.list.addHeader(Component.translatable("zacs_music_control.rule.header.situation"));
+		this.list.addSmall(Widgets.header(this.font, Component.translatable("zacs_music_control.rule.header.situation")), null);
 		this.list.addSmall(
 				Widgets.cycle("zacs_music_control.rule.underwater", Underwater.class, rule.underwater, v -> rule.underwater = v),
 				Widgets.cycle("zacs_music_control.rule.weather", Weather.class, rule.weather, v -> rule.weather = v));
@@ -65,7 +65,7 @@ public class TrackRulesScreen extends OptionsSubScreen {
 				Widgets.cycle("zacs_music_control.rule.time", TimeOfDay.class, rule.time, v -> rule.time = v),
 				Widgets.cycle("zacs_music_control.rule.height", Height.class, rule.height, v -> rule.height = v));
 
-		this.list.addHeader(Component.translatable("zacs_music_control.rule.header.biomes"));
+		this.list.addSmall(Widgets.header(this.font, Component.translatable("zacs_music_control.rule.header.biomes")), null);
 		EditBox biomes = new EditBox(this.font, 310, 20, Component.translatable("zacs_music_control.rule.header.biomes"));
 		biomes.setMaxLength(2000);
 		biomes.setValue(rule.biomes);
@@ -73,7 +73,7 @@ public class TrackRulesScreen extends OptionsSubScreen {
 		biomes.setResponder(text -> rule.biomes = text);
 		this.list.addSmall(biomes, null);
 
-		this.list.addHeader(Component.translatable("zacs_music_control.rule.header.actions"));
+		this.list.addSmall(Widgets.header(this.font, Component.translatable("zacs_music_control.rule.header.actions")), null);
 		this.list.addSmall(
 				Widgets.button(Component.translatable("zacs_music_control.rule.play_now"),
 						Component.translatable("zacs_music_control.rule.play_now.tooltip"), () -> MusicController.playNow(track)),

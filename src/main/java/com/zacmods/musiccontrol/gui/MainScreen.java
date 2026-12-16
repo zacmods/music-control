@@ -39,13 +39,13 @@ public class MainScreen extends OptionsSubScreen {
 				Widgets.cycle("zacs_music_control.option.gap", GapPreset.class, config.gap, v -> config.gap = v),
 				Widgets.cycle("zacs_music_control.option.fallback", Fallback.class, config.fallback, v -> config.fallback = v));
 
-		this.list.addHeader(Component.translatable("zacs_music_control.header.songs"));
+		this.list.addSmall(Widgets.header(this.font, Component.translatable("zacs_music_control.header.songs")), null);
 		Button songs = Widgets.button(Component.translatable("zacs_music_control.button.songs"),
 				() -> this.minecraft.setScreen(new TrackListScreen(this)));
 		songs.setWidth(310);
 		this.list.addSmall(songs, null);
 
-		this.list.addHeader(Component.translatable("zacs_music_control.header.presets"));
+		this.list.addSmall(Widgets.header(this.font, Component.translatable("zacs_music_control.header.presets")), null);
 		this.list.addSmall(
 				Widgets.button(Component.translatable("zacs_music_control.button.c418"),
 						Component.translatable("zacs_music_control.button.c418.tooltip"), () -> {
@@ -70,7 +70,7 @@ public class MainScreen extends OptionsSubScreen {
 							this.minecraft.setScreen(new MainScreen(this.parent));
 						}));
 
-		this.list.addHeader(Component.translatable("zacs_music_control.header.now"));
+		this.list.addSmall(Widgets.header(this.font, Component.translatable("zacs_music_control.header.now")), null);
 		this.list.addSmall(
 				Widgets.button(Component.translatable("zacs_music_control.button.skip"), MusicController::skip),
 				null);

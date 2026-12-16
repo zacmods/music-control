@@ -1,6 +1,6 @@
 package com.zacmods.musiccontrol.track;
 
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 import com.zacmods.musiccontrol.MusicControl;
 import com.zacmods.musiccontrol.config.Dim;
@@ -13,7 +13,7 @@ import com.zacmods.musiccontrol.config.Where;
  */
 public record Track(String id, String name, String composer, Where defaultWhere, Dim defaultDim,
 		Underwater defaultUnderwater, String defaultBiomes) {
-	public Identifier eventId() {
+	public ResourceLocation eventId() {
 		return MusicControl.id("track." + id);
 	}
 
