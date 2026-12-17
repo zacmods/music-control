@@ -1,6 +1,6 @@
 # Zac's Music Control
 
-A Fabric mod for **Minecraft 1.21.8** that lets you choose exactly which songs play and when.
+A Fabric mod for **Minecraft 1.21.6, 1.21.7 and 1.21.8** that lets you choose exactly which songs play and when.
 
 - Turn any of the game's 65 background songs on or off, one by one.
 - Give each song its own conditions: title screen or in a world, game mode, dimension, biome, underwater, weather, day/night, surface/underground.
@@ -31,7 +31,7 @@ If the run shows a red X, click it, open the **build** step, and copy the error 
 
 ## 2. Add it to your Modrinth instance
 
-1. In the Modrinth app, open your **Minecraft 1.21.8 Fabric** instance.
+1. In the Modrinth app, open your **Minecraft 1.21.6, 1.21.7 or 1.21.8 Fabric** instance.
 2. Make sure **Fabric API** is installed (Content → search "Fabric API" → Install). It's required.
 3. Optional but recommended: install **Mod Menu**, which adds a settings button for this mod.
 4. Drag `zacs-music-control-1.0.0+1.21.8.jar` onto the instance's content list, or click the **⋮** menu → **Open folder** → put the jar in the `mods` folder.
@@ -75,6 +75,6 @@ Out of the box each song keeps its vanilla home, with two changes you asked for:
 
 ## For developers
 
-- `./gradlew build` produces `build/libs/zacs-music-control-<version>.jar` (needs JDK 25 to build; the finished jar runs on Java 21, like Minecraft 1.21.8).
-- The song list (`TrackCatalog.java`) and `assets/zacs_music_control/sounds.json` were generated from Minecraft 26.1's `sounds.json`; every song in it also exists in 1.21.8 (the boot test fails if a song file is missing). Each song gets its own sound event (`zacs_music_control:track.<id>`) so one exact song can be played.
+- `./gradlew build` produces `build/libs/zacs-music-control-<version>.jar` (needs JDK 25 to build; the finished jar runs on Java 21, like Minecraft 1.21.6–1.21.8).
+- The song list (`TrackCatalog.java`) and `assets/zacs_music_control/sounds.json` were generated from Minecraft 26.1's `sounds.json`; every song in it also exists in 1.21.6–1.21.8 (the boot test and the older-versions test fail if a song file is missing). Each song gets its own sound event (`zacs_music_control:track.<id>`) so one exact song can be played.
 - Mixins: `MusicManager.tick` and `MusicManager.startPlaying` are intercepted; the vanilla music manager runs normally whenever the mod is off or (with the *Vanilla music* fallback) nothing fits.
