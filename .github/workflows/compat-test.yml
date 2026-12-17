@@ -1,0 +1,111 @@
+name: Older versions test
+
+# The 1.21.8 jar is also meant to run on 1.21.6 and 1.21.7. This builds the real jar,
+# drops it into a plain Fabric game of each older version as an ordinary mod, and boots
+# that game to the title screen.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+env:
+  MOD_ID: zacs_music_control
+
+jobs:
+  jar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build the jar
+        run: |
+          chmod +x gradlew
+          ./gradlew build --console=plain
+          cp $(ls build/libs/*.jar | grep -v -- '-sources') mod.jar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: compat-jar
+          path: mod.jar
+
+  client:
+    needs: jar
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - minecraft: '1.21.6'
+            fabric_api: '0.128.2+1.21.6'
+          - minecraft: '1.21.7'
+            fabric_api: '0.129.0+1.21.7'
+    name: client ${{ matrix.minecraft }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: gradle/actions/setup-gradle@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: compat-jar
+          path: compat/mods
+      - name: Set up a plain ${{ matrix.minecraft }} game with the jar as a mod
+        run: |
+          cp settings.gradle compat/settings.gradle
+          sed -i "s/^rootProject.name.*/rootProject.name = 'compat'/" compat/settings.gradle
+          grep -E '^(loom_version|loader_version|org\.gradle)' gradle.properties > compat/gradle.properties
+          echo "minecraft_version=${{ matrix.minecraft }}" >> compat/gradle.properties
+          echo "fabric_api_version=${{ matrix.fabric_api }}" >> compat/gradle.properties
+          cat > compat/build.gradle <<'EOF'
+          plugins {
+          	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
+          }
+          dependencies {
+          	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+          	mappings loom.officialMojangMappings()
+          	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+          	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+          	modRuntimeOnly files('mods/mod.jar')
+          }
+          EOF
+          cat compat/gradle.properties
+      - name: Install a virtual display
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb mesa-utils libgl1-mesa-dri mesa-vulkan-drivers > /dev/null
+      - name: Boot the client to the title screen
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          DISPLAY: ':99'
+        run: |
+          chmod +x gradlew
+          mkdir -p compat/run
+          printf "onboardAccessibility:false\nnarrator:0\nsoundCategory_master:0.0\npreferredGraphicsBackend:opengl\npauseOnLostFocus:false\ntutorialStep:none\n" > compat/run/options.txt
+          Xvfb :99 -screen 0 1280x720x24 > xvfb.log 2>&1 &
+          sleep 2
+          (timeout -k 30 900 ./gradlew -p compat runClient --console=plain > client.log 2>&1; echo "BOOT-TEST EXIT $?" >> client.log) &
+          for i in $(seq 1 400); do
+            grep -qE 'Created: .*textures/atlas|BOOT-TEST EXIT' client.log && break
+            sleep 2
+          done
+          for i in $(seq 1 45); do grep -q 'BOOT-TEST EXIT' client.log && break; sleep 2; done
+          ALIVE=1; grep -q 'BOOT-TEST EXIT' client.log && ALIVE=0
+          pkill -f 'devlaunchinjector|KnotClient|runClient' || true
+          sleep 3
+          echo "---- mods loaded ----"
+          grep -E "^\s*- (minecraft|fabric-api|$MOD_ID) " client.log || true
+          echo "---- errors and warnings ----"
+          grep -E '/(ERROR|WARN)\]|Exception|Caused by|Mixin' client.log | head -80 || true
+          echo "---- checks ----"
+          grep -qE "^\s*- $MOD_ID " client.log || { echo "$MOD_ID was not loaded"; tail -80 client.log; exit 1; }
+          grep -qE 'Created: .*textures/atlas' client.log || { echo "Client never finished loading resources"; tail -80 client.log; exit 1; }
+          if grep -qE 'InvalidInjectionException|InvalidMixinException|MixinApplyError|MixinTransformerError|Mixin apply.*failed|Minecraft Crash Report|NoSuchMethodError|NoSuchFieldError|NoClassDefFoundError' client.log; then echo "Mixin error, missing code or crash"; exit 1; fi
+          [ "$ALIVE" = 1 ] || { echo "Client exited on its own"; tail -80 client.log; exit 1; }
+          if grep -E '/(ERROR|WARN)\]' client.log | grep -F "$MOD_ID" | grep -qiE "fail|couldn|error|invalid|unknown|missing|does not exist"; then echo "The game reported a problem with ${MOD_ID}'s assets"; exit 1; fi
+          echo "Client ${{ matrix.minecraft }} loaded cleanly with $MOD_ID"
