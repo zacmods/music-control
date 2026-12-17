@@ -83,18 +83,18 @@ Out of the box each song keeps its vanilla home, with two changes you asked for:
 
 ## Minecraft versions
 
-Each jar works with one Minecraft version (and that version's hotfixes, like 26.4.1). The jar name ends in the version it's for.
+Each jar works with one Minecraft version (and that version's hotfixes, like 26.4.1). The jar name starts with the loader and ends in the version it's for, for example `zacs-music-control-neoforge-1.0.0+26.3.jar`. Branches from 26.1 on build both a Fabric and a NeoForge jar; the 1.21 branches build only a Fabric jar (named `zacs-music-control-1.0.0+…jar`).
 
-| Minecraft | Branch | Jar name ends in |
-|---|---|---|
-| 26.4 | `main` | `+26.4.jar` |
-| 26.3 | `26.3` | `+26.3.jar` |
-| 26.2 | `26.2` | `+26.2.jar` |
-| 26.1 (also 26.1.1, 26.1.2) | `26.1` | `+26.1.jar` |
-| 1.21.11 | `1.21.11` | `+1.21.11.jar` |
-| 1.21.10 | `1.21.10` | `+1.21.10.jar` |
-| 1.21.9 | `1.21.9` | `+1.21.9.jar` |
-| 1.21.8 (also 1.21.6, 1.21.7) | `1.21.8` | `+1.21.8.jar` |
+| Minecraft | Branch | Loaders | Jar name ends in |
+|---|---|---|---|
+| 26.4 | `main` | Fabric, NeoForge | `+26.4.jar` |
+| 26.3 | `26.3` | Fabric, NeoForge | `+26.3.jar` |
+| 26.2 | `26.2` | Fabric, NeoForge | `+26.2.jar` |
+| 26.1 (also 26.1.1, 26.1.2) | `26.1` | Fabric; NeoForge on 26.1.2 only | `+26.1.jar` |
+| 1.21.11 | `1.21.11` | Fabric | `+1.21.11.jar` |
+| 1.21.10 | `1.21.10` | Fabric | `+1.21.10.jar` |
+| 1.21.9 | `1.21.9` | Fabric | `+1.21.9.jar` |
+| 1.21.8 (also 1.21.6, 1.21.7) | `1.21.8` | Fabric | `+1.21.8.jar` |
 
 To build an older version, run the build on that version's branch (Actions tab → pick the branch, for example `26.3`), or check it out and run `./gradlew build`.
 
