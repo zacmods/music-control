@@ -85,9 +85,9 @@ jobs:
           RUN=$LOADER/runs/client
           mkdir -p $RUN
           printf "onboardAccessibility:false\nnarrator:0\nsoundCategory_master:0.0\npreferredGraphicsBackend:opengl\npauseOnLostFocus:false\ntutorialStep:none\n" > $RUN/options.txt
-          # 26.4 reads this setting only when quoted. GitHub's machines have no GPU, so the game has to go
-          # straight to OpenGL; NeoForge can't fall back to OpenGL after Vulkan fails on them.
-          [ "$LOADER" = neoforge ] && sed -i 's/^preferredGraphicsBackend:opengl$/preferredGraphicsBackend:"opengl"/' $RUN/options.txt
+          # GitHub's machines have no GPU. On NeoForge the game tries Vulkan first and can't fall back to
+          # OpenGL afterwards, so let Vulkan run on the CPU instead, as NeoForge's own CI does.
+          [ "$LOADER" = neoforge ] && export JAVA_TOOL_OPTIONS="-Drenderpearl.vulkan.allowcpudevice=true"
           Xvfb :99 -screen 0 1280x720x24 > xvfb.log 2>&1 &
           sleep 2
           (timeout -k 30 900 ./gradlew :$LOADER:runClient --console=plain > client.log 2>&1; echo "BOOT-TEST EXIT $?" >> client.log) &
