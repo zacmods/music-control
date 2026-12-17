@@ -12,7 +12,6 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonParseException;
 
-import net.fabricmc.loader.api.FabricLoader;
 
 import com.zacmods.musiccontrol.MusicControl;
 import com.zacmods.musiccontrol.track.Track;
@@ -40,7 +39,7 @@ public class ModConfig {
 	}
 
 	private static Path path() {
-		return FabricLoader.getInstance().getConfigDir().resolve(MusicControl.MOD_ID + ".json");
+		return MusicControl.configDir().resolve(MusicControl.MOD_ID + ".json");
 	}
 
 	public static void load() {
