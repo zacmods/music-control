@@ -38,7 +38,9 @@ jobs:
           mkdir -p $RUN
           echo "eula=true" > $RUN/eula.txt
           printf 'online-mode=false\n' > $RUN/server.properties
-          (timeout -k 30 600 ./gradlew :$LOADER:runServer --args="--nogui" --console=plain > server.log 2>&1; echo "BOOT-TEST EXIT $?" >> server.log) &
+          # Fabric takes --nogui from the command line; NeoForge has it in neoforge/build.gradle.
+          ARGS=""; [ "$LOADER" = fabric ] && ARGS='--args=--nogui'
+          (timeout -k 30 600 ./gradlew :$LOADER:runServer $ARGS --console=plain > server.log 2>&1; echo "BOOT-TEST EXIT $?" >> server.log) &
           for i in $(seq 1 280); do
             grep -qE 'Done \([0-9.]+s\)|BOOT-TEST EXIT' server.log && break
             sleep 2
@@ -96,6 +98,12 @@ jobs:
           ALIVE=1; grep -q 'BOOT-TEST EXIT' client.log && ALIVE=0
           pkill -f 'devlaunchinjector|devlaunch|KnotClient|runClient' || true
           sleep 3
+          echo "---- DEBUG ----"
+          cat $RUN/options.txt | grep -iE "graphics|backend" || echo "(no backend line in options.txt)"
+          ls -la $RUN
+          glxinfo -display :99 2>&1 | grep -iE "renderer|version string|visual" | head -8 || true
+          glxinfo -display :99 -t 2>&1 | head -12 || true
+          grep -nE "Backend|backend|GLX|visual|Options|options" client.log | head -30 || true
           echo "---- errors and warnings ----"
           grep -E '/(ERROR|WARN)\]|Exception|Caused by|Mixin' client.log | head -80 || true
           echo "---- checks ----"
