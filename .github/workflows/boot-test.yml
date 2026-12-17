@@ -85,12 +85,15 @@ jobs:
           RUN=$LOADER/runs/client
           mkdir -p $RUN
           printf "onboardAccessibility:false\nnarrator:0\nsoundCategory_master:0.0\npreferredGraphicsBackend:opengl\npauseOnLostFocus:false\ntutorialStep:none\n" > $RUN/options.txt
+          # 26.4 reads this setting only when quoted. GitHub's machines have no GPU, so the game has to go
+          # straight to OpenGL; NeoForge can't fall back to OpenGL after Vulkan fails on them.
+          [ "$LOADER" = neoforge ] && sed -i 's/^preferredGraphicsBackend:opengl$/preferredGraphicsBackend:"opengl"/' $RUN/options.txt
           Xvfb :99 -screen 0 1280x720x24 > xvfb.log 2>&1 &
           sleep 2
           (timeout -k 30 900 ./gradlew :$LOADER:runClient --console=plain > client.log 2>&1; echo "BOOT-TEST EXIT $?" >> client.log) &
           # Resource loading builds every entity renderer, so client mixins on renderers apply here.
           for i in $(seq 1 400); do
-            grep -qE 'Created: .*textures/atlas|BOOT-TEST EXIT' client.log && break
+            grep -qE 'Created: .*textures/atlas|BOOT-TEST EXIT|Failed to create backend OpenGL' client.log && break
             sleep 2
           done
           # Give the title screen time to finish loading (or to crash).
@@ -98,12 +101,6 @@ jobs:
           ALIVE=1; grep -q 'BOOT-TEST EXIT' client.log && ALIVE=0
           pkill -f 'devlaunchinjector|devlaunch|KnotClient|runClient' || true
           sleep 3
-          echo "---- DEBUG ----"
-          cat $RUN/options.txt | grep -iE "graphics|backend" || echo "(no backend line in options.txt)"
-          ls -la $RUN
-          glxinfo -display :99 2>&1 | grep -iE "renderer|version string|visual" | head -8 || true
-          glxinfo -display :99 -t 2>&1 | head -12 || true
-          grep -nE "Backend|backend|GLX|visual|Options|options" client.log | head -30 || true
           echo "---- errors and warnings ----"
           grep -E '/(ERROR|WARN)\]|Exception|Caused by|Mixin' client.log | head -80 || true
           echo "---- checks ----"
