@@ -1,5 +1,6 @@
 # Builds the mod on GitHub's servers every time you upload changes (or when you press "Run workflow").
-# The finished .jar appears under the run's "Artifacts" section as "zacs-music-control-jar".
+# The finished jars appear under the run's "Artifacts" section as "zacs-music-control-fabric" and
+# "zacs-music-control-neoforge".
 name: build
 on:
   push:
@@ -20,13 +21,20 @@ jobs:
       - name: setup gradle
         uses: gradle/actions/setup-gradle@v6
         with:
-          gradle-version: '9.7.1'
+          gradle-version: '9.9.3'
       - name: build
         run: gradle build
-      - name: upload the mod jar
+      - name: upload the Fabric jar
         uses: actions/upload-artifact@v7
         with:
-          name: zacs-music-control-jar
+          name: zacs-music-control-fabric
           path: |
-            build/libs/*.jar
-            !build/libs/*-sources.jar
+            fabric/build/libs/*.jar
+            !fabric/build/libs/*-sources.jar
+      - name: upload the NeoForge jar
+        uses: actions/upload-artifact@v7
+        with:
+          name: zacs-music-control-neoforge
+          path: |
+            neoforge/build/libs/*.jar
+            !neoforge/build/libs/*-sources.jar
