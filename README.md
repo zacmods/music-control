@@ -1,6 +1,6 @@
 # Zac's Music Control
 
-A Fabric mod for **Minecraft 26.1** that lets you choose exactly which songs play and when.
+A mod for **Minecraft 26.1** that lets you choose exactly which songs play and when. It comes in two versions: one for **Fabric** and one for **NeoForge**.
 
 - Turn any of the game's 65 background songs on or off, one by one.
 - Give each song its own conditions: title screen or in a world, game mode, dimension, biome, underwater, weather, day/night, surface/underground.
@@ -25,21 +25,21 @@ GitHub will compile the mod for you on its servers. You don't need to install Ja
    - Type `.github/workflows/build.yml` as the name (the slashes create the folders).
    - Open `.github/workflows/build.yml` from this folder in a text editor, copy all of it, paste it in, and click **Commit changes**.
 5. Click the **Actions** tab. A run called **build** starts by itself (if it asks, click **I understand my workflows, go ahead and enable them**, then open **build** → **Run workflow**). Wait for the green check mark, about 3–5 minutes.
-6. Click the finished run, scroll to **Artifacts**, and download **zacs-music-control-jar**. Unzip it to get `zacs-music-control-1.0.0+26.1.jar`.
+6. Click the finished run, scroll to **Artifacts**, and download the one for your mod loader: **zacs-music-control-fabric** or **zacs-music-control-neoforge**. Unzip it to get `zacs-music-control-fabric-1.0.0+26.1.jar` or `zacs-music-control-neoforge-1.0.0+26.1.jar`.
 
 If the run shows a red X, click it, open the **build** step, and copy the error text. That tells you (or whoever helps you) exactly what to fix.
 
 ## 2. Add it to your Modrinth instance
 
-1. In the Modrinth app, open your **Minecraft 26.1 Fabric** instance.
-2. Make sure **Fabric API** is installed (Content → search "Fabric API" → Install). It's required.
-3. Optional but recommended: install **Mod Menu**, which adds a settings button for this mod.
-4. Drag `zacs-music-control-1.0.0+26.1.jar` onto the instance's content list, or click the **⋮** menu → **Open folder** → put the jar in the `mods` folder.
+1. In the Modrinth app, open your **Minecraft 26.1** instance (Fabric or NeoForge).
+2. On **Fabric**: make sure **Fabric API** is installed (Content → search "Fabric API" → Install). It's required. Optional but recommended: install **Mod Menu**, which adds a settings button for this mod.
+3. On **NeoForge**: nothing else is needed. NeoForge's own mod list has the settings button.
+4. Drag the jar for your loader onto the instance's content list, or click the **⋮** menu → **Open folder** → put the jar in the `mods` folder.
 5. Launch the game.
 
 ## 3. Use it
 
-**Open the settings** with Mod Menu (Mods → Zac's Music Control → Configure), or type `/music` in chat while in a world.
+**Open the settings** from the mod list (Fabric with Mod Menu: Mods → Zac's Music Control → Configure; NeoForge: Mods → Zac's Music Control → Config), or type `/music` in chat while in a world.
 
 - **Choose Songs and Conditions…** lists every song grouped by composer. The left button turns a song on/off. The right button shows when it plays; click it to change the conditions.
 - A song plays only when **all** of its conditions match. Leave the biome box blank for "any biome". Biome names look like `cherry_grove`, `desert`, `deep_dark`; `*` works at either end (`*ocean`, `snowy_*`).
@@ -75,6 +75,8 @@ Out of the box each song keeps its vanilla home, with two changes you asked for:
 
 ## For developers
 
-- `./gradlew build` produces `build/libs/zacs-music-control-<version>.jar` (needs JDK 25).
+- The project is split into three folders: `common` has almost all the code and assets, and `fabric` and `neoforge` each hold only that loader's start-up class and mod info (`fabric.mod.json`, `neoforge.mods.toml`). The layout follows the [MultiLoader Template](https://github.com/jaredlll08/MultiLoader-Template).
+- `./gradlew build` produces `fabric/build/libs/zacs-music-control-fabric-<version>.jar` and `neoforge/build/libs/zacs-music-control-neoforge-<version>.jar` (needs JDK 25).
+- `./gradlew :fabric:runClient` or `./gradlew :neoforge:runClient` starts a test game with the mod.
 - The song list (`TrackCatalog.java`) and `assets/zacs_music_control/sounds.json` were generated from Minecraft 26.1's `sounds.json`. Each song gets its own sound event (`zacs_music_control:track.<id>`) so one exact song can be played.
 - Mixins: `MusicManager.tick` and `MusicManager.startPlaying` are intercepted; the vanilla music manager runs normally whenever the mod is off or (with the *Vanilla music* fallback) nothing fits.
