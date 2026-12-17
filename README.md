@@ -92,7 +92,7 @@ Each jar works with one Minecraft version (and that version's hotfixes, like 26.
 | 1.21.11 | `1.21.11` | `+1.21.11.jar` |
 | 1.21.10 | `1.21.10` | `+1.21.10.jar` |
 | 1.21.9 | `1.21.9` | `+1.21.9.jar` |
-| 1.21.8 | `1.21.8` | `+1.21.8.jar` |
+| 1.21.8 (also 1.21.6, 1.21.7) | `1.21.8` | `+1.21.8.jar` |
 
 To build an older version, run the build on that version's branch (Actions tab → pick the branch, for example `26.3`), or check it out and run `./gradlew build`.
 
