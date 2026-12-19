@@ -29,12 +29,12 @@ GitHub will compile the mod for you on its servers. You don't need to install Ja
 
 If the run shows a red X, click it, open the **build** step, and copy the error text. That tells you (or whoever helps you) exactly what to fix.
 
-## 2. Add it to your Modrinth instance
+## 2. Add it to your CurseForge profile
 
-1. In the Modrinth app, open your **Minecraft 26.3** instance (Fabric or NeoForge).
-2. On **Fabric**: make sure **Fabric API** is installed (Content → search "Fabric API" → Install). It's required. Optional but recommended: install **Mod Menu**, which adds a settings button for this mod.
+1. In the CurseForge app, open your **Minecraft 26.3** profile (Fabric or NeoForge).
+2. On **Fabric**: make sure **Fabric API** is installed. It's required, and you can add it from the CurseForge app. Optional but recommended: install **Mod Menu**, which adds a settings button for this mod.
 3. On **NeoForge**: nothing else is needed. NeoForge's own mod list has the settings button.
-4. Drag the jar for your loader onto the instance's content list, or click the **⋮** menu → **Open folder** → put the jar in the `mods` folder.
+4. Open the profile's folder from its **⋮** menu, then put the jar for your loader in the `mods` folder.
 5. Launch the game.
 
 ## 3. Use it
@@ -57,7 +57,7 @@ Chat commands:
 | `/music c418` | Only C418 songs |
 | `/music off` / `/music on` | Hand music back to vanilla / take control again |
 
-Settings are saved in `config/zacs_music_control.json` inside the instance folder.
+Settings are saved in `config/zacs_music_control.json` inside the profile folder.
 
 ## Defaults
 
