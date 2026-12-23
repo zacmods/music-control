@@ -11,7 +11,8 @@ import net.minecraft.client.Minecraft;
 public class MusicControlFabric implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
-		MusicControl.init(FabricLoader.getInstance().getConfigDir(), screen -> Minecraft.getInstance().gui.setScreen(screen));
+		MusicControl.init(FabricLoader.getInstance().getConfigDir(), screen -> Minecraft.getInstance().gui.setScreen(screen),
+				(list, widget) -> list.addBig(widget));
 		ClientTickEvents.END_CLIENT_TICK.register(MusicControl::clientTick);
 		ClientCommandRegistrationCallback.EVENT.register((dispatcher, buildContext) ->
 				dispatcher.register(MusicControl.command((source, message) -> source.sendFeedback(message))));

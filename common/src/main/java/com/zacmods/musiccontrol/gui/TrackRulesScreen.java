@@ -72,7 +72,7 @@ public class TrackRulesScreen extends OptionsSubScreen {
 		biomes.setValue(rule.biomes);
 		biomes.setHint(Component.translatable("zacs_music_control.rule.biomes.hint").withStyle(ChatFormatting.DARK_GRAY));
 		biomes.setResponder(text -> rule.biomes = text);
-		this.list.addBig(biomes);
+		MusicControl.addWide(this.list, biomes);
 
 		this.list.addHeader(Component.translatable("zacs_music_control.rule.header.actions"));
 		this.list.addSmall(

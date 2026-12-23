@@ -40,7 +40,7 @@ public class MainScreen extends OptionsSubScreen {
 				Widgets.cycle("zacs_music_control.option.fallback", Fallback.class, config.fallback, v -> config.fallback = v));
 
 		this.list.addHeader(Component.translatable("zacs_music_control.header.songs"));
-		this.list.addBig(Widgets.button(Component.translatable("zacs_music_control.button.songs"),
+		MusicControl.addWide(this.list, Widgets.button(Component.translatable("zacs_music_control.button.songs"),
 				() -> MusicControl.openScreen(new TrackListScreen(this))));
 
 		this.list.addHeader(Component.translatable("zacs_music_control.header.presets"));
