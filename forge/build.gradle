@@ -102,6 +102,9 @@ tasks.named('processResources', ProcessResources) {
         expand expandProps
     }
 
+    // Forge needs a pack.mcmeta to load the mod's assets (Fabric and NeoForge don't). Its format range
+    // covers every 26.x version (26.3 is format 121, 26.4 is 129), so one file works for all targets.
+
     // Leave out songs this Minecraft version doesn't have, so the game doesn't warn about missing files.
     def soundsPath = "assets/${modId}/sounds.json"
     def missing = missingTracks
