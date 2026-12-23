@@ -18,7 +18,7 @@ import com.zacmods.musiccontrol.gui.MainScreen;
 @Mod(value = MusicControl.MOD_ID, dist = Dist.CLIENT)
 public class MusicControlNeoForge {
 	public MusicControlNeoForge(IEventBus modBus, ModContainer container) {
-		MusicControl.init(FMLPaths.CONFIGDIR.get());
+		MusicControl.init(FMLPaths.CONFIGDIR.get(), screen -> Minecraft.getInstance().gui.setScreen(screen));
 
 		NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post event) -> MusicControl.clientTick(Minecraft.getInstance()));
 		NeoForge.EVENT_BUS.addListener((RegisterClientCommandsEvent event) -> event.getDispatcher().register(

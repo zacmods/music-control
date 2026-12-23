@@ -11,6 +11,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.client.sounds.MusicManager;
 import net.minecraft.client.sounds.SoundManager;
+import net.minecraft.client.sounds.WeighedSoundEvents;
 
 import com.zacmods.musiccontrol.MusicControl;
 import com.zacmods.musiccontrol.config.Fallback;
@@ -79,7 +80,7 @@ public final class MusicController {
 		// Since 26.4 the music manager starts ticking before the resource reload has loaded this mod's
 		// sounds.json. Hold all music until our sound events exist, instead of starting a track the
 		// sound engine doesn't know yet (it would log a warning and play nothing).
-		if (current == null && sounds.getSoundEvent(TrackCatalog.TRACKS.get(0).eventId()) == null) {
+		if (current == null && !soundsLoaded()) {
 			return true;
 		}
 
@@ -176,10 +177,24 @@ public final class MusicController {
 		return current != null || lastHadCandidates || config.fallback == Fallback.SILENCE;
 	}
 
+	/** Whether the game has finished loading this mod's sound events (see the 26.4 note in doTick). */
+	public static boolean soundsLoaded() {
+		return Minecraft.getInstance().getSoundManager().getSoundEvent(TrackCatalog.TRACKS.get(0).eventId()) != null;
+	}
+
+	/**
+	 * Whether this copy of the game has the song. Not every version has all of them: 26.1 doesn't have
+	 * the five Paula Ruiz songs, which came with 26.2. A song whose file is missing would play nothing.
+	 */
+	public static boolean isAvailable(Track track) {
+		WeighedSoundEvents event = Minecraft.getInstance().getSoundManager().getSoundEvent(track.eventId());
+		return event != null && event.getWeight() > 0;
+	}
+
 	private static List<Track> candidates(ModConfig config) {
 		List<Track> list = new ArrayList<>();
 		for (Track track : TrackCatalog.TRACKS) {
-			if (config.rule(track).matches(context)) {
+			if (config.rule(track).matches(context) && isAvailable(track)) {
 				list.add(track);
 			}
 		}

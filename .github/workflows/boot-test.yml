@@ -1,7 +1,8 @@
 name: Boot test
 
-# Starts the mod in a real dedicated server and a real client (on a virtual display), on both Fabric
-# and NeoForge, and fails if any of them crashes or reports a mixin or data error for this mod.
+# Starts the mod in a real dedicated server and a real client (on a virtual display), on Fabric and
+# NeoForge, and in a real client on Forge, and fails if any of them crashes or reports a mixin or data
+# error for this mod.
 # A successful compile can't catch those: mixins name their target methods as text, and data files
 # are only read when the game starts.
 
@@ -110,3 +111,56 @@ jobs:
           grep -q "Zac's Music Control ready" client.log || { echo "The mod's start-up never ran"; tail -80 client.log; exit 1; }
           if grep -E '/(ERROR|WARN)\]' client.log | grep -F "$MOD_ID" | grep -qiE "fail|couldn|error|invalid|unknown|missing|does not exist"; then echo "The game reported a problem with ${MOD_ID}'s assets"; exit 1; fi
           echo "Client ($LOADER) loaded cleanly with $MOD_ID"
+
+  # Forge is client-only (clientSideOnly in mods.toml), so only the client is booted, once per version.
+  client-forge:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target: ['26.1', '26.2', '26.3', '26.4']
+    name: client (forge ${{ matrix.target }})
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Install a virtual display
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb mesa-utils libgl1-mesa-dri mesa-vulkan-drivers > /dev/null
+      - name: Boot a client to the title screen
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          DISPLAY: ':99'
+          TARGET: ${{ matrix.target }}
+        run: |
+          chmod +x gradlew
+          ./gradlew -p forge classes -Pforge_target=$TARGET --console=plain -q
+          RUN=forge/runs/client
+          mkdir -p $RUN
+          printf "onboardAccessibility:false\nnarrator:0\nsoundCategory_master:0.0\npreferredGraphicsBackend:opengl\npauseOnLostFocus:false\ntutorialStep:none\n" > $RUN/options.txt
+          # No GPU on GitHub's machines: let Vulkan run on the CPU in case the game picks it.
+          export JAVA_TOOL_OPTIONS="-Drenderpearl.vulkan.allowcpudevice=true"
+          Xvfb :99 -screen 0 1280x720x24 > xvfb.log 2>&1 &
+          sleep 2
+          (timeout -k 30 900 ./gradlew -p forge runClient -Pforge_target=$TARGET --console=plain > client.log 2>&1; echo "BOOT-TEST EXIT $?" >> client.log) &
+          for i in $(seq 1 400); do
+            grep -qE 'Created: .*textures/atlas|BOOT-TEST EXIT|Failed to create backend OpenGL' client.log && break
+            sleep 2
+          done
+          for i in $(seq 1 45); do grep -q 'BOOT-TEST EXIT' client.log && break; sleep 2; done
+          ALIVE=1; grep -q 'BOOT-TEST EXIT' client.log && ALIVE=0
+          pkill -f 'net.minecraftforge' || true
+          sleep 3
+          echo "---- errors and warnings ----"
+          grep -E '/(ERROR|WARN)\]|Exception|Caused by|Mixin' client.log | head -80 || true
+          echo "---- checks ----"
+          grep -qE 'Created: .*textures/atlas' client.log || { echo "Client never finished loading resources"; tail -80 client.log; exit 1; }
+          if grep -qE 'InvalidInjectionException|InvalidMixinException|MixinApplyError|MixinTransformerError|MixinInitialisationError|Mixin apply.*failed|Minecraft Crash Report' client.log; then echo "Mixin error or crash"; exit 1; fi
+          [ "$ALIVE" = 1 ] || { echo "Client exited on its own"; tail -80 client.log; exit 1; }
+          grep -q "Zac's Music Control ready" client.log || { echo "The mod's start-up never ran"; tail -80 client.log; exit 1; }
+          if grep -E '/(ERROR|WARN)\]' client.log | grep -F "$MOD_ID" | grep -qiE "fail|couldn|error|invalid|unknown|missing|does not exist"; then echo "The game reported a problem with ${MOD_ID}'s assets"; exit 1; fi
+          echo "Client (forge $TARGET) loaded cleanly with $MOD_ID"

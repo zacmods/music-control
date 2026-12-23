@@ -9,6 +9,7 @@ import net.minecraft.client.gui.screens.options.OptionsSubScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 
+import com.zacmods.musiccontrol.MusicControl;
 import com.zacmods.musiccontrol.config.ModConfig;
 import com.zacmods.musiccontrol.config.TrackRule;
 import com.zacmods.musiccontrol.play.MusicController;
@@ -49,8 +50,14 @@ public class TrackListScreen extends OptionsSubScreen {
 				}),
 				null);
 
+		// Hide songs this version of the game doesn't have (until sounds have loaded, show everything).
+		boolean checkAvailable = MusicController.soundsLoaded();
 		String composer = null;
 		for (Track track : TrackCatalog.TRACKS) {
+			if (checkAvailable && !MusicController.isAvailable(track)) {
+				continue;
+			}
+
 			if (!track.composer().equals(composer)) {
 				composer = track.composer();
 				this.list.addHeader(Component.literal(composer));
@@ -69,7 +76,7 @@ public class TrackListScreen extends OptionsSubScreen {
 			String summary = rule.summary();
 			String shortSummary = summary.length() > MAX_SUMMARY ? summary.substring(0, MAX_SUMMARY - 1) + "…" : summary;
 			Button edit = Button.builder(Component.literal(shortSummary), b ->
-					this.minecraft.gui.setScreen(new TrackRulesScreen(this, track))).size(150, 20).build();
+					MusicControl.openScreen(new TrackRulesScreen(this, track))).size(150, 20).build();
 			edit.setTooltip(Tooltip.create(Component.translatable("zacs_music_control.songs.edit_tooltip", summary)));
 
 			this.list.addSmall(toggle, edit);
@@ -90,7 +97,7 @@ public class TrackListScreen extends OptionsSubScreen {
 	private void refresh() {
 		ModConfig.save();
 		MusicController.settingsChanged();
-		this.minecraft.gui.setScreen(new TrackListScreen(this.lastScreen));
+		MusicControl.openScreen(new TrackListScreen(this.lastScreen));
 	}
 
 	@Override

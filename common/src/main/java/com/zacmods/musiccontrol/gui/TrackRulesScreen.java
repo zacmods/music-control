@@ -6,6 +6,7 @@ import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.network.chat.Component;
 import net.minecraft.client.gui.screens.options.OptionsSubScreen;
 
+import com.zacmods.musiccontrol.MusicControl;
 import com.zacmods.musiccontrol.config.Height;
 import com.zacmods.musiccontrol.config.ModConfig;
 import com.zacmods.musiccontrol.config.TimeOfDay;
@@ -80,7 +81,7 @@ public class TrackRulesScreen extends OptionsSubScreen {
 				Widgets.button(Component.translatable("zacs_music_control.rule.reset"), () -> {
 					config.resetTrack(track);
 					ModConfig.save();
-					this.minecraft.gui.setScreen(new TrackRulesScreen(this.songList, this.track));
+					MusicControl.openScreen(new TrackRulesScreen(this.songList, this.track));
 				}));
 	}
 
@@ -91,7 +92,7 @@ public class TrackRulesScreen extends OptionsSubScreen {
 		}
 
 		// Open a fresh song list so the summary next to this song is up to date.
-		this.minecraft.gui.setScreen(new TrackListScreen(this.songList.parentScreen()));
+		MusicControl.openScreen(new TrackListScreen(this.songList.parentScreen()));
 	}
 
 	@Override
