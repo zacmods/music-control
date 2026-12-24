@@ -80,6 +80,6 @@ Out of the box each song keeps its vanilla home, with two changes you asked for:
 - `./gradlew :fabric:runClient` or `./gradlew :neoforge:runClient` starts a test game with the mod.
 - **Forge** is a separate Gradle build in the `forge` folder, so ForgeGradle never shares a build with Loom and ModDevGradle. It compiles the same `common` code. `./gradlew -p forge build` produces `forge/build/libs/zacs-music-control-forge-<version>.jar`, and `./gradlew -p forge runClient` starts a test game. Its Minecraft and Forge versions are in `forge/gradle.properties`; `forge/build.gradle` is the same on every version branch.
   - Forge's Mixin 0.8.7 only knows Java levels up to `JAVA_21`, so the Forge build copies the shared mixin config with its `compatibilityLevel` set to `JAVA_21`.
-  - Forge 26.x needs `forge/src/main/resources/pack.mcmeta` to load the mod's assets (Forge 1.21.x makes its own).
+  - Forge needs `forge/src/main/resources/pack.mcmeta` to load the mod's assets. Forge checks it against the data pack format.
 - The song list (`TrackCatalog.java`) and `assets/zacs_music_control/sounds.json` were generated from Minecraft 26.2's `sounds.json`. Each song gets its own sound event (`zacs_music_control:track.<id>`) so one exact song can be played.
 - Mixins: `MusicManager.tick` and `MusicManager.startPlaying` are intercepted; the vanilla music manager runs normally whenever the mod is off or (with the *Vanilla music* fallback) nothing fits.
