@@ -1,8 +1,8 @@
 name: Older versions test
 
-# The 1.21.8 jar is also meant to run on 1.21.6 and 1.21.7. This builds the real jar,
-# drops it into a plain Fabric game of each older version as an ordinary mod, and boots
-# that game to the title screen.
+# The 1.21.8 jars are also meant to run on 1.21.6 and 1.21.7. This builds the real jars, drops
+# each one into a plain game of each older version as an ordinary mod (Fabric, NeoForge and
+# Forge), and boots that game to the title screen.
 
 on:
   push:
@@ -13,7 +13,7 @@ env:
   MOD_ID: zacs_music_control
 
 jobs:
-  jar:
+  jars:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -22,28 +22,35 @@ jobs:
           distribution: temurin
           java-version: '25'
       - uses: gradle/actions/setup-gradle@v4
-      - name: Build the jar
+      - name: Build the jars
         run: |
           chmod +x gradlew
           ./gradlew build --console=plain
-          cp $(ls build/libs/*.jar | grep -v -- '-sources') mod.jar
+          ./gradlew -p forge build --console=plain
+          mkdir -p jars
+          for loader in fabric neoforge forge; do
+            cp $(ls $loader/build/libs/*.jar | grep -v -- '-sources') jars/$loader.jar
+          done
+          ls -l jars
       - uses: actions/upload-artifact@v4
         with:
-          name: compat-jar
-          path: mod.jar
+          name: compat-jars
+          path: jars
 
   client:
-    needs: jar
+    needs: jars
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
         include:
-          - minecraft: '1.21.6'
-            fabric_api: '0.128.2+1.21.6'
-          - minecraft: '1.21.7'
-            fabric_api: '0.129.0+1.21.7'
-    name: client ${{ matrix.minecraft }}
+          - { loader: fabric, minecraft: '1.21.6', loader_version: '0.128.2+1.21.6' }
+          - { loader: fabric, minecraft: '1.21.7', loader_version: '0.129.0+1.21.7' }
+          - { loader: neoforge, minecraft: '1.21.6', loader_version: '21.6.20-beta' }
+          - { loader: neoforge, minecraft: '1.21.7', loader_version: '21.7.25-beta' }
+          - { loader: forge, minecraft: '1.21.6', loader_version: '56.0.9' }
+          - { loader: forge, minecraft: '1.21.7', loader_version: '57.0.3' }
+    name: client ${{ matrix.loader }} ${{ matrix.minecraft }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -53,28 +60,106 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - uses: actions/download-artifact@v4
         with:
-          name: compat-jar
-          path: compat/mods
-      - name: Set up a plain ${{ matrix.minecraft }} game with the jar as a mod
+          name: compat-jars
+          path: jars
+      - name: Set up a plain ${{ matrix.loader }} ${{ matrix.minecraft }} game with the jar as a mod
+        env:
+          LOADER: ${{ matrix.loader }}
+          MINECRAFT: ${{ matrix.minecraft }}
+          LOADER_VERSION: ${{ matrix.loader_version }}
         run: |
-          cp settings.gradle compat/settings.gradle
-          sed -i "s/^rootProject.name.*/rootProject.name = 'compat'/" compat/settings.gradle
-          grep -E '^(loom_version|loader_version|org\.gradle)' gradle.properties > compat/gradle.properties
-          echo "minecraft_version=${{ matrix.minecraft }}" >> compat/gradle.properties
-          echo "fabric_api_version=${{ matrix.fabric_api }}" >> compat/gradle.properties
-          cat > compat/build.gradle <<'EOF'
+          mkdir -p compat/run/mods
+          cat > compat/settings.gradle <<'EOF'
+          pluginManagement {
+          	repositories {
+          		maven { url = 'https://maven.fabricmc.net/' }
+          		gradlePluginPortal()
+          		mavenCentral()
+          	}
+          }
           plugins {
-          	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
+          	id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+          }
+          rootProject.name = 'compat'
+          EOF
+          echo "org.gradle.jvmargs=-Xmx3G" > compat/gradle.properties
+          echo "minecraft_version=$MINECRAFT" >> compat/gradle.properties
+          echo "loader_version=$LOADER_VERSION" >> compat/gradle.properties
+          case "$LOADER" in
+            fabric)
+              LOOM=$(grep -oP "fabric-loom-remap' version '\K[^']+" build.gradle)
+              echo "fabric_loader_version=$(grep -oP '^fabric_loader_version=\K.*' gradle.properties)" >> compat/gradle.properties
+              cp jars/fabric.jar compat/mods.jar
+              cat > compat/build.gradle <<EOF
+          plugins {
+          	id 'net.fabricmc.fabric-loom-remap' version '$LOOM'
+          }
+          loom {
+          	runs {
+          		client {
+          			runDir('run')
+          		}
+          	}
           }
           dependencies {
-          	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+          	minecraft "com.mojang:minecraft:\${minecraft_version}"
           	mappings loom.officialMojangMappings()
-          	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
-          	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
-          	modRuntimeOnly files('mods/mod.jar')
+          	modImplementation "net.fabricmc:fabric-loader:\${fabric_loader_version}"
+          	modImplementation "net.fabricmc.fabric-api:fabric-api:\${loader_version}"
+          	modRuntimeOnly files('mods.jar')
           }
           EOF
-          cat compat/gradle.properties
+              ;;
+            neoforge)
+              MDG=$(grep -oP "net.neoforged.moddev' version '\K[^']+" build.gradle)
+              cp jars/neoforge.jar compat/run/mods/
+              cat > compat/build.gradle <<EOF
+          plugins {
+          	id 'java'
+          	id 'net.neoforged.moddev' version '$MDG'
+          }
+          java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+          neoForge {
+          	version = loader_version
+          	runs {
+          		client {
+          			client()
+          			gameDirectory = project.file('run')
+          		}
+          	}
+          }
+          EOF
+              ;;
+            forge)
+              FG=$(grep -oP "net.minecraftforge.gradle' version '\K[^']+" forge/build.gradle)
+              cp jars/forge.jar compat/run/mods/
+              cat > compat/build.gradle <<EOF
+          plugins {
+          	id 'java'
+          	id 'net.minecraftforge.gradle' version '$FG'
+          }
+          java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+          minecraft {
+          	mappings channel: 'official', version: minecraft_version
+          	runs {
+          		register('client') {
+          			workingDir = layout.projectDirectory.dir('run')
+          		}
+          	}
+          }
+          repositories {
+          	minecraft.mavenizer(it)
+          	maven fg.forgeMaven
+          	maven fg.minecraftLibsMaven
+          	mavenCentral()
+          }
+          dependencies {
+          	implementation minecraft.dependency("net.minecraftforge:forge:\${minecraft_version}-\${loader_version}")
+          }
+          EOF
+              ;;
+          esac
+          cat compat/gradle.properties compat/build.gradle
       - name: Install a virtual display
         run: |
           sudo apt-get update -qq
@@ -85,7 +170,6 @@ jobs:
           DISPLAY: ':99'
         run: |
           chmod +x gradlew
-          mkdir -p compat/run
           printf "onboardAccessibility:false\nnarrator:0\nsoundCategory_master:0.0\npreferredGraphicsBackend:opengl\npauseOnLostFocus:false\ntutorialStep:none\n" > compat/run/options.txt
           Xvfb :99 -screen 0 1280x720x24 > xvfb.log 2>&1 &
           sleep 2
@@ -96,16 +180,14 @@ jobs:
           done
           for i in $(seq 1 45); do grep -q 'BOOT-TEST EXIT' client.log && break; sleep 2; done
           ALIVE=1; grep -q 'BOOT-TEST EXIT' client.log && ALIVE=0
-          pkill -f 'devlaunchinjector|KnotClient|runClient' || true
+          pkill -f 'devlaunchinjector|devlaunch|KnotClient|runClient|net.neoforged|net.minecraftforge' || true
           sleep 3
-          echo "---- mods loaded ----"
-          grep -E "^\s*- (minecraft|fabric-api|$MOD_ID) " client.log || true
           echo "---- errors and warnings ----"
           grep -E '/(ERROR|WARN)\]|Exception|Caused by|Mixin' client.log | head -80 || true
           echo "---- checks ----"
-          grep -qE "^\s*- $MOD_ID " client.log || { echo "$MOD_ID was not loaded"; tail -80 client.log; exit 1; }
+          grep -q "Zac's Music Control ready" client.log || { echo "$MOD_ID was not loaded"; tail -80 client.log; exit 1; }
           grep -qE 'Created: .*textures/atlas' client.log || { echo "Client never finished loading resources"; tail -80 client.log; exit 1; }
-          if grep -qE 'InvalidInjectionException|InvalidMixinException|MixinApplyError|MixinTransformerError|Mixin apply.*failed|Minecraft Crash Report|NoSuchMethodError|NoSuchFieldError|NoClassDefFoundError' client.log; then echo "Mixin error, missing code or crash"; exit 1; fi
+          if grep -qE 'InvalidInjectionException|InvalidMixinException|MixinApplyError|MixinTransformerError|MixinInitialisationError|Mixin apply.*failed|Minecraft Crash Report|NoSuchMethodError|NoSuchFieldError|NoClassDefFoundError' client.log; then echo "Mixin error, missing code or crash"; exit 1; fi
           [ "$ALIVE" = 1 ] || { echo "Client exited on its own"; tail -80 client.log; exit 1; }
           if grep -E '/(ERROR|WARN)\]' client.log | grep -F "$MOD_ID" | grep -qiE "fail|couldn|error|invalid|unknown|missing|does not exist"; then echo "The game reported a problem with ${MOD_ID}'s assets"; exit 1; fi
-          echo "Client ${{ matrix.minecraft }} loaded cleanly with $MOD_ID"
+          echo "Client ${{ matrix.loader }} ${{ matrix.minecraft }} loaded cleanly with $MOD_ID"

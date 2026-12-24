@@ -1,6 +1,6 @@
 # Zac's Music Control
 
-A Fabric mod for **Minecraft 1.21.6, 1.21.7 and 1.21.8** that lets you choose exactly which songs play and when.
+A mod for **Minecraft 1.21.6, 1.21.7 and 1.21.8** that lets you choose exactly which songs play and when. It comes in three versions: one each for **Fabric**, **NeoForge** and **Forge**.
 
 - Turn any of the game's 65 background songs on or off, one by one.
 - Give each song its own conditions: title screen or in a world, game mode, dimension, biome, underwater, weather, day/night, surface/underground.
@@ -25,21 +25,21 @@ GitHub will compile the mod for you on its servers. You don't need to install Ja
    - Type `.github/workflows/build.yml` as the name (the slashes create the folders).
    - Open `.github/workflows/build.yml` from this folder in a text editor, copy all of it, paste it in, and click **Commit changes**.
 5. Click the **Actions** tab. A run called **build** starts by itself (if it asks, click **I understand my workflows, go ahead and enable them**, then open **build** → **Run workflow**). Wait for the green check mark, about 3–5 minutes.
-6. Click the finished run, scroll to **Artifacts**, and download **zacs-music-control-jar**. Unzip it to get `zacs-music-control-1.0.0+1.21.8.jar`.
+6. Click the finished run, scroll to **Artifacts**, and download the one for your mod loader: **zacs-music-control-fabric**, **zacs-music-control-neoforge** or **zacs-music-control-forge**. Unzip it to get the jar, for example `zacs-music-control-fabric-1.0.0+1.21.8.jar`.
 
 If the run shows a red X, click it, open the **build** step, and copy the error text. That tells you (or whoever helps you) exactly what to fix.
 
 ## 2. Add it to your CurseForge profile
 
-1. In the CurseForge app, open your **Minecraft 1.21.6, 1.21.7 or 1.21.8 Fabric** profile.
-2. Make sure **Fabric API** is installed. It's required, and you can add it from the CurseForge app.
-3. Optional but recommended: install **Mod Menu**, which adds a settings button for this mod.
-4. Open the profile's folder from its **⋮** menu, then put `zacs-music-control-1.0.0+1.21.8.jar` in the `mods` folder.
+1. In the CurseForge app, open your **Minecraft 1.21.6, 1.21.7 or 1.21.8** profile (Fabric, NeoForge or Forge).
+2. On **Fabric**: make sure **Fabric API** is installed. It's required, and you can add it from the CurseForge app. Optional but recommended: install **Mod Menu**, which adds a settings button for this mod.
+3. On **NeoForge** or **Forge**: nothing else is needed. The loader's own mod list has the settings button.
+4. Open the profile's folder from its **⋮** menu, then put the jar for your loader in the `mods` folder.
 5. Launch the game.
 
 ## 3. Use it
 
-**Open the settings** with Mod Menu (Mods → Zac's Music Control → Configure), or type `/music` in chat while in a world.
+**Open the settings** from the mod list (Fabric with Mod Menu: Mods → Zac's Music Control → Configure; NeoForge and Forge: Mods → Zac's Music Control → Config), or type `/music` in chat while in a world.
 
 - **Choose Songs and Conditions…** lists every song grouped by composer. The left button turns a song on/off. The right button shows when it plays; click it to change the conditions.
 - A song plays only when **all** of its conditions match. Leave the biome box blank for "any biome". Biome names look like `cherry_grove`, `desert`, `deep_dark`; `*` works at either end (`*ocean`, `snowy_*`).
@@ -75,6 +75,11 @@ Out of the box each song keeps its vanilla home, with two changes you asked for:
 
 ## For developers
 
-- `./gradlew build` produces `build/libs/zacs-music-control-<version>.jar` (needs JDK 25 to build; the finished jar runs on Java 21, like Minecraft 1.21.6–1.21.8).
+- The project is split into folders: `common` has almost all the code and assets, and `fabric` and `neoforge` each hold only that loader's start-up class and mod info (`fabric.mod.json`, `neoforge.mods.toml`). The layout follows the [MultiLoader Template](https://github.com/jaredlll08/MultiLoader-Template).
+- `./gradlew build` produces `fabric/build/libs/zacs-music-control-fabric-<version>.jar` and `neoforge/build/libs/zacs-music-control-neoforge-<version>.jar` (needs JDK 25 to run Gradle; the jars run on Java 21, like Minecraft 1.21.6–1.21.8).
+- `./gradlew :fabric:runClient` or `./gradlew :neoforge:runClient` starts a test game with the mod.
+- **Forge** is a separate Gradle build in the `forge` folder, so ForgeGradle never shares a build with Loom and ModDevGradle. It compiles the same `common` code. `./gradlew -p forge build` produces `forge/build/libs/zacs-music-control-forge-<version>.jar`, and `./gradlew -p forge runClient` starts a test game. Its Minecraft and Forge versions are in `forge/gradle.properties`; `forge/build.gradle` is the same on every version branch.
+  - Forge's Mixin 0.8.7 only knows Java levels up to `JAVA_21`, so the Forge build copies the shared mixin config with its `compatibilityLevel` set to `JAVA_21`.
+  - Forge needs `forge/src/main/resources/pack.mcmeta` to load the mod's assets. Forge checks it against the data pack format.
 - The song list (`TrackCatalog.java`) and `assets/zacs_music_control/sounds.json` were generated from Minecraft 26.1's `sounds.json`; every song in it also exists in 1.21.6–1.21.8 (the boot test and the older-versions test fail if a song file is missing). Each song gets its own sound event (`zacs_music_control:track.<id>`) so one exact song can be played.
 - Mixins: `MusicManager.tick` and `MusicManager.startPlaying` are intercepted; the vanilla music manager runs normally whenever the mod is off or (with the *Vanilla music* fallback) nothing fits.
