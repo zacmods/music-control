@@ -21,7 +21,7 @@ public final class MusicControlForge {
 			return;
 		}
 
-		MusicControl.init(FMLPaths.CONFIGDIR.get(), ScreenCompat::setScreen, ScreenCompat::addWide);
+		MusicControl.init(FMLPaths.CONFIGDIR.get());
 
 		TickEvent.ClientTickEvent.Post.BUS.addListener(event -> MusicControl.clientTick(Minecraft.getInstance()));
 		RegisterClientCommandsEvent.BUS.addListener(event -> event.getDispatcher().register(

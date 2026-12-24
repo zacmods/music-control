@@ -112,14 +112,10 @@ jobs:
           if grep -E '/(ERROR|WARN)\]' client.log | grep -F "$MOD_ID" | grep -qiE "fail|couldn|error|invalid|unknown|missing|does not exist"; then echo "The game reported a problem with ${MOD_ID}'s assets"; exit 1; fi
           echo "Client ($LOADER) loaded cleanly with $MOD_ID"
 
-  # Forge is client-only (clientSideOnly in mods.toml), so only the client is booted, once per version.
+  # Forge is client-only (clientSideOnly in mods.toml), so only the client is booted.
   client-forge:
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        target: ['26.1', '26.2', '26.3', '26.4']
-    name: client (forge ${{ matrix.target }})
+    name: client (forge)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -135,10 +131,9 @@ jobs:
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
           DISPLAY: ':99'
-          TARGET: ${{ matrix.target }}
         run: |
           chmod +x gradlew
-          ./gradlew -p forge classes -Pforge_target=$TARGET --console=plain -q
+          ./gradlew -p forge classes --console=plain -q
           RUN=forge/runs/client
           mkdir -p $RUN
           printf "onboardAccessibility:false\nnarrator:0\nsoundCategory_master:0.0\npreferredGraphicsBackend:opengl\npauseOnLostFocus:false\ntutorialStep:none\n" > $RUN/options.txt
@@ -146,7 +141,7 @@ jobs:
           export JAVA_TOOL_OPTIONS="-Drenderpearl.vulkan.allowcpudevice=true"
           Xvfb :99 -screen 0 1280x720x24 > xvfb.log 2>&1 &
           sleep 2
-          (timeout -k 30 900 ./gradlew -p forge runClient -Pforge_target=$TARGET --console=plain > client.log 2>&1; echo "BOOT-TEST EXIT $?" >> client.log) &
+          (timeout -k 30 900 ./gradlew -p forge runClient --console=plain > client.log 2>&1; echo "BOOT-TEST EXIT $?" >> client.log) &
           for i in $(seq 1 400); do
             grep -qE 'Created: .*textures/atlas|BOOT-TEST EXIT|Failed to create backend OpenGL' client.log && break
             sleep 2
@@ -163,4 +158,4 @@ jobs:
           [ "$ALIVE" = 1 ] || { echo "Client exited on its own"; tail -80 client.log; exit 1; }
           grep -q "Zac's Music Control ready" client.log || { echo "The mod's start-up never ran"; tail -80 client.log; exit 1; }
           if grep -E '/(ERROR|WARN)\]' client.log | grep -F "$MOD_ID" | grep -qiE "fail|couldn|error|invalid|unknown|missing|does not exist"; then echo "The game reported a problem with ${MOD_ID}'s assets"; exit 1; fi
-          echo "Client (forge $TARGET) loaded cleanly with $MOD_ID"
+          echo "Client (forge) loaded cleanly with $MOD_ID"

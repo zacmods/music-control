@@ -2,7 +2,6 @@ package com.zacmods.musiccontrol;
 
 import java.nio.file.Path;
 import java.util.function.BiConsumer;
-import java.util.function.Consumer;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -11,9 +10,6 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.components.AbstractWidget;
-import net.minecraft.client.gui.components.OptionsList;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -24,7 +20,7 @@ import com.zacmods.musiccontrol.track.Track;
 import com.zacmods.musiccontrol.track.TrackCatalog;
 
 /**
- * The mod's shared start-up code. Each loader (Fabric, NeoForge, Forge) has a small class that calls
+ * The mod's shared start-up code. Each loader (Fabric, NeoForge) has a small class that calls
  * {@link #init}, calls {@link #clientTick} at the end of every client tick, and registers
  * {@link #command} as a client-side command.
  */
@@ -33,8 +29,6 @@ public final class MusicControl {
 	public static final Logger LOGGER = LoggerFactory.getLogger("Zac's Music Control");
 
 	private static Path configDir;
-	private static Consumer<Screen> screenOpener;
-	private static BiConsumer<OptionsList, AbstractWidget> wideAdder;
 	private static boolean openScreenNextTick;
 
 	private MusicControl() {
@@ -49,36 +43,17 @@ public final class MusicControl {
 		return configDir;
 	}
 
-	/**
-	 * @param openScreen how to show a screen. Minecraft 26.1 does this with {@code Minecraft.setScreen},
-	 *                   26.2 and later with {@code Minecraft.gui.setScreen}, so the loader passes in the
-	 *                   call that exists in the version it was built for.
-	 * @param addWide    how to add a full-width button or text box to a settings list. 26.2 and later
-	 *                   have {@code OptionsList.addBig} for this; in 26.1 it only takes options.
-	 */
-	public static void init(Path loaderConfigDir, Consumer<Screen> openScreen, BiConsumer<OptionsList, AbstractWidget> addWide) {
+	public static void init(Path loaderConfigDir) {
 		configDir = loaderConfigDir;
-		screenOpener = openScreen;
-		wideAdder = addWide;
 		ModConfig.load();
 		LOGGER.info("Zac's Music Control ready: {} songs available", TrackCatalog.TRACKS.size());
-	}
-
-	/** Shows a screen (or closes the current one when given null). */
-	public static void openScreen(Screen screen) {
-		screenOpener.accept(screen);
-	}
-
-	/** Adds a full-width button or text box as its own row of a settings list. */
-	public static void addWide(OptionsList list, AbstractWidget widget) {
-		wideAdder.accept(list, widget);
 	}
 
 	/** Chat closes itself after a command runs, so the settings screen opens on the following tick. */
 	public static void clientTick(Minecraft client) {
 		if (openScreenNextTick) {
 			openScreenNextTick = false;
-			openScreen(new MainScreen(null));
+			client.gui.setScreen(new MainScreen(null));
 		}
 	}
 

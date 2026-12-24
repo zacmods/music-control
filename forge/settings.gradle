@@ -1,7 +1,7 @@
 // Forge has its own Gradle build, separate from the Fabric/NeoForge one in the folder above, so that
 // ForgeGradle never shares a build with Loom and ModDevGradle. It compiles the same code from
 // ../common. Build it from the repository's main folder with:
-//   ./gradlew -p forge build -Pforge_target=26.1     (or 26.2, 26.3, 26.4; the default is 26.4)
+//   ./gradlew -p forge build
 pluginManagement {
     repositories {
         gradlePluginPortal()

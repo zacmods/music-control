@@ -39,15 +39,10 @@ jobs:
             neoforge/build/libs/*.jar
             !neoforge/build/libs/*-sources.jar
 
-  # Forge has its own Gradle build in the forge folder, with one jar per Minecraft version.
-  # The jars appear under the run's "Artifacts" section as "zacs-music-control-forge-<version>".
+  # Forge has its own Gradle build in the forge folder. The jar appears under the run's "Artifacts"
+  # section as "zacs-music-control-forge".
   forge:
     runs-on: ubuntu-24.04
-    strategy:
-      fail-fast: false
-      matrix:
-        target: ['26.1', '26.2', '26.3', '26.4']
-    name: forge (${{ matrix.target }})
     steps:
       - name: checkout repository
         uses: actions/checkout@v6
@@ -61,11 +56,11 @@ jobs:
         with:
           gradle-version: '9.9.3'
       - name: build
-        run: gradle -p forge build -Pforge_target=${{ matrix.target }}
+        run: gradle -p forge build
       - name: upload the Forge jar
         uses: actions/upload-artifact@v7
         with:
-          name: zacs-music-control-forge-${{ matrix.target }}
+          name: zacs-music-control-forge
           path: |
             forge/build/libs/*.jar
             !forge/build/libs/*-sources.jar
