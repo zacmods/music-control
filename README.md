@@ -1,6 +1,6 @@
 # Zac's Music Control
 
-A mod for **Minecraft 26.4** that lets you choose exactly which songs play and when. It comes in two versions: one for **Fabric** and one for **NeoForge**.
+A mod for **Minecraft 26.4** that lets you choose exactly which songs play and when. It comes in three versions: one each for **Fabric**, **NeoForge** and **Forge**.
 
 - Turn any of the game's 70 background songs on or off, one by one.
 - Give each song its own conditions: title screen or in a world, game mode, dimension, biome, underwater, weather, day/night, surface/underground.
@@ -25,21 +25,21 @@ GitHub will compile the mod for you on its servers. You don't need to install Ja
    - Type `.github/workflows/build.yml` as the name (the slashes create the folders).
    - Open `.github/workflows/build.yml` from this folder in a text editor, copy all of it, paste it in, and click **Commit changes**.
 5. Click the **Actions** tab. A run called **build** starts by itself (if it asks, click **I understand my workflows, go ahead and enable them**, then open **build** → **Run workflow**). Wait for the green check mark, about 3–5 minutes.
-6. Click the finished run, scroll to **Artifacts**, and download the one for your mod loader: **zacs-music-control-fabric** or **zacs-music-control-neoforge**. Unzip it to get `zacs-music-control-fabric-1.0.0+26.4.jar` or `zacs-music-control-neoforge-1.0.0+26.4.jar`.
+6. Click the finished run, scroll to **Artifacts**, and download the one for your mod loader: **zacs-music-control-fabric**, **zacs-music-control-neoforge** or **zacs-music-control-forge**. Unzip it to get the jar, for example `zacs-music-control-fabric-1.0.0+26.4.jar`.
 
 If the run shows a red X, click it, open the **build** step, and copy the error text. That tells you (or whoever helps you) exactly what to fix.
 
 ## 2. Add it to your CurseForge profile
 
-1. In the CurseForge app, open your **Minecraft 26.4** profile (Fabric or NeoForge).
+1. In the CurseForge app, open your **Minecraft 26.4** profile (Fabric, NeoForge or Forge).
 2. On **Fabric**: make sure **Fabric API** is installed. It's required, and you can add it from the CurseForge app. Optional but recommended: install **Mod Menu**, which adds a settings button for this mod.
-3. On **NeoForge**: nothing else is needed. NeoForge's own mod list has the settings button.
+3. On **NeoForge** or **Forge**: nothing else is needed. The loader's own mod list has the settings button.
 4. Open the profile's folder from its **⋮** menu, then put the jar for your loader in the `mods` folder.
 5. Launch the game.
 
 ## 3. Use it
 
-**Open the settings** from the mod list (Fabric with Mod Menu: Mods → Zac's Music Control → Configure; NeoForge: Mods → Zac's Music Control → Config), or type `/music` in chat while in a world.
+**Open the settings** from the mod list (Fabric with Mod Menu: Mods → Zac's Music Control → Configure; NeoForge and Forge: Mods → Zac's Music Control → Config), or type `/music` in chat while in a world.
 
 - **Choose Songs and Conditions…** lists every song grouped by composer. The left button turns a song on/off. The right button shows when it plays; click it to change the conditions.
 - A song plays only when **all** of its conditions match. Leave the biome box blank for "any biome". Biome names look like `cherry_grove`, `desert`, `deep_dark`; `*` works at either end (`*ocean`, `snowy_*`).
@@ -78,23 +78,26 @@ Out of the box each song keeps its vanilla home, with two changes you asked for:
 - The project is split into three folders: `common` has almost all the code and assets, and `fabric` and `neoforge` each hold only that loader's start-up class and mod info (`fabric.mod.json`, `neoforge.mods.toml`). The layout follows the [MultiLoader Template](https://github.com/jaredlll08/MultiLoader-Template).
 - `./gradlew build` produces `fabric/build/libs/zacs-music-control-fabric-<version>.jar` and `neoforge/build/libs/zacs-music-control-neoforge-<version>.jar` (needs JDK 25).
 - `./gradlew :fabric:runClient` or `./gradlew :neoforge:runClient` starts a test game with the mod.
+- **Forge** is a separate Gradle build in the `forge` folder, so ForgeGradle never shares a build with Loom and ModDevGradle. It compiles the same `common` code. `./gradlew -p forge build` produces `forge/build/libs/zacs-music-control-forge-<version>.jar`, and `./gradlew -p forge runClient` starts a test game. Its Minecraft and Forge versions are in `forge/gradle.properties`; `forge/build.gradle` is the same on every version branch.
+  - Forge's Mixin 0.8.7 only knows Java levels up to `JAVA_21`, so the Forge build copies the shared mixin config with its `compatibilityLevel` set to `JAVA_21`.
+  - Forge needs `forge/src/main/resources/pack.mcmeta` to load the mod's assets. Forge checks it against the data pack format.
 - The song list (`TrackCatalog.java`) and `assets/zacs_music_control/sounds.json` were generated from Minecraft 26.3's `sounds.json`. Each song gets its own sound event (`zacs_music_control:track.<id>`) so one exact song can be played.
 - Mixins: `MusicManager.tick` and `MusicManager.startPlaying` are intercepted; the vanilla music manager runs normally whenever the mod is off or (with the *Vanilla music* fallback) nothing fits.
 
 ## Minecraft versions
 
-Each jar works with one Minecraft version (and that version's hotfixes, like 26.4.1). The jar name starts with the loader and ends in the version it's for, for example `zacs-music-control-neoforge-1.0.0+26.3.jar`. Branches from 26.1 on build both a Fabric and a NeoForge jar; the 1.21 branches build only a Fabric jar (named `zacs-music-control-1.0.0+…jar`).
+Each jar works with one Minecraft version (and that version's hotfixes, like 26.4.1). The jar name starts with the loader and ends in the version it's for, for example `zacs-music-control-neoforge-1.0.0+26.3.jar`. Every branch builds a Fabric, a NeoForge and a Forge jar.
 
 | Minecraft | Branch | Loaders | Jar name ends in |
 |---|---|---|---|
-| 26.4 | `main` | Fabric, NeoForge | `+26.4.jar` |
-| 26.3 | `26.3` | Fabric, NeoForge | `+26.3.jar` |
-| 26.2 | `26.2` | Fabric, NeoForge | `+26.2.jar` |
-| 26.1 (also 26.1.1, 26.1.2) | `26.1` | Fabric; NeoForge on 26.1.2 only | `+26.1.jar` |
-| 1.21.11 | `1.21.11` | Fabric | `+1.21.11.jar` |
-| 1.21.10 | `1.21.10` | Fabric | `+1.21.10.jar` |
-| 1.21.9 | `1.21.9` | Fabric | `+1.21.9.jar` |
-| 1.21.8 (also 1.21.6, 1.21.7) | `1.21.8` | Fabric | `+1.21.8.jar` |
+| 26.4 | `main` | Fabric, NeoForge, Forge | `+26.4.jar` |
+| 26.3 | `26.3` | Fabric, NeoForge, Forge | `+26.3.jar` |
+| 26.2 | `26.2` | Fabric, NeoForge, Forge | `+26.2.jar` |
+| 26.1 (also 26.1.1, 26.1.2) | `26.1` | Fabric; NeoForge and Forge on 26.1.2 only | `+26.1.jar` |
+| 1.21.11 | `1.21.11` | Fabric, NeoForge, Forge | `+1.21.11.jar` |
+| 1.21.10 | `1.21.10` | Fabric, NeoForge, Forge | `+1.21.10.jar` |
+| 1.21.9 | `1.21.9` | Fabric, NeoForge, Forge | `+1.21.9.jar` |
+| 1.21.8 (also 1.21.6, 1.21.7) | `1.21.8` | Fabric, NeoForge, Forge | `+1.21.8.jar` |
 
 To build an older version, run the build on that version's branch (Actions tab → pick the branch, for example `26.3`), or check it out and run `./gradlew build`.
 
