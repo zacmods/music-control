@@ -1,0 +1,113 @@
+// The same file is used on every version branch; only gradle.properties changes between them.
+plugins {
+    id 'java'
+    id 'idea'
+    // see https://plugins.gradle.org/plugin/net.minecraftforge.gradle for new versions
+    id 'net.minecraftforge.gradle' version '7.0.42'
+}
+
+// Settings shared with Fabric and NeoForge (../gradle.properties)
+def shared = new Properties()
+file('../gradle.properties').withReader('UTF-8') { shared.load(it) }
+def modId = shared.mod_id
+
+version = shared.version
+group = shared.group
+base.archivesName = 'zacs-music-control-forge'
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(shared.java_version as int)
+    withSourcesJar()
+}
+
+sourceSets.main {
+    // The shared code and assets from ../common, plus Forge's start-up class and mod info from here.
+    java.srcDir '../common/src/main/java'
+    resources.srcDir '../common/src/main/resources'
+}
+
+def mixinConfig = "${modId}.mixins.json".toString()
+
+minecraft {
+    if (project.hasProperty('mappings_channel')) {
+        // Minecraft 1.21.x is obfuscated: compile against Mojang's names, which Forge also runs on.
+        mappings channel: mappings_channel, version: minecraft_version
+    }
+    runs {
+        configureEach {
+            // In the built jar, Mixin finds the config through the MixinConfigs line in the manifest.
+            args "--mixin.config=${mixinConfig}"
+        }
+        register('client') {
+            workingDir = layout.projectDirectory.dir('runs/client')
+        }
+    }
+}
+
+repositories {
+    minecraft.mavenizer(it)
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+    mavenCentral()
+    maven {
+        name = 'Sponge'
+        url = 'https://repo.spongepowered.org/repository/maven-public/'
+        content { includeGroup 'org.spongepowered' }
+    }
+}
+
+dependencies {
+    implementation minecraft.dependency("net.minecraftforge:forge:${minecraft_version}-${forge_version}")
+    // Forge ships Mixin 0.8.7; the shared mixin classes only need its annotations to compile.
+    compileOnly 'org.spongepowered:mixin:0.8.7'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+def expandProps = [
+        'version'                : version,
+        'mod_id'                 : modId,
+        'mod_name'               : shared.mod_name,
+        'mod_author'             : shared.mod_author,
+        'license'                : shared.license,
+        'description'            : shared.description,
+        'minecraft_version_range': minecraft_version_range,
+        'forge_version_range'    : forge_version_range,
+]
+
+tasks.named('processResources', ProcessResources) {
+    inputs.properties(expandProps)
+    filesMatching('META-INF/mods.toml') {
+        expand expandProps
+    }
+    // The shared mixin config may ask for a Java level newer than Forge's Mixin 0.8.7 knows (it
+    // stops at JAVA_21), which would stop the game from starting. Forge's copy uses JAVA_21.
+    filesMatching(mixinConfig) {
+        filter { String line ->
+            line.replaceFirst(/"compatibilityLevel":\s*"JAVA_\d+"/, '"minVersion": "0.8",\n\t"compatibilityLevel": "JAVA_21"')
+        }
+    }
+}
+
+tasks.withType(Jar).configureEach {
+    from(file('../LICENSE')) {
+        rename { "${it}_zacs-music-control" }
+    }
+}
+
+tasks.named('jar', Jar) {
+    manifest {
+        attributes([
+                'MixinConfigs'          : mixinConfig,
+                'Specification-Title'   : shared.mod_name,
+                'Specification-Vendor'  : shared.mod_author,
+                'Specification-Version' : version,
+                'Implementation-Title'  : 'forge',
+                'Implementation-Version': version,
+                'Implementation-Vendor' : shared.mod_author,
+                'Built-On-Minecraft'    : minecraft_version
+        ])
+    }
+}
