@@ -1,5 +1,6 @@
 # Builds the mod on GitHub's servers every time you upload changes (or when you press "Run workflow").
-# The finished .jar appears under the run's "Artifacts" section as "zacs-music-control-jar".
+# The finished jars appear under the run's "Artifacts" section as "zacs-music-control-fabric" and
+# "zacs-music-control-neoforge".
 name: build
 on:
   push:
@@ -20,13 +21,46 @@ jobs:
       - name: setup gradle
         uses: gradle/actions/setup-gradle@v6
         with:
-          gradle-version: '9.8.2'
+          gradle-version: '9.9.3'
       - name: build
         run: gradle build
-      - name: upload the mod jar
+      - name: upload the Fabric jar
         uses: actions/upload-artifact@v7
         with:
-          name: zacs-music-control-jar
+          name: zacs-music-control-fabric
           path: |
-            build/libs/*.jar
-            !build/libs/*-sources.jar
+            fabric/build/libs/*.jar
+            !fabric/build/libs/*-sources.jar
+      - name: upload the NeoForge jar
+        uses: actions/upload-artifact@v7
+        with:
+          name: zacs-music-control-neoforge
+          path: |
+            neoforge/build/libs/*.jar
+            !neoforge/build/libs/*-sources.jar
+
+  # Forge has its own Gradle build in the forge folder. The jar appears under the run's "Artifacts"
+  # section as "zacs-music-control-forge".
+  forge:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v6
+      - name: setup jdk
+        uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+      - name: setup gradle
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '9.9.3'
+      - name: build
+        run: gradle -p forge build
+      - name: upload the Forge jar
+        uses: actions/upload-artifact@v7
+        with:
+          name: zacs-music-control-forge
+          path: |
+            forge/build/libs/*.jar
+            !forge/build/libs/*-sources.jar
