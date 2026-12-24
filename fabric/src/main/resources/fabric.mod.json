@@ -12,7 +12,7 @@
 	"environment": "client",
 	"entrypoints": {
 		"client": [
-			"com.zacmods.musiccontrol.MusicControl"
+			"com.zacmods.musiccontrol.MusicControlFabric"
 		],
 		"modmenu": [
 			"com.zacmods.musiccontrol.ModMenuIntegration"
